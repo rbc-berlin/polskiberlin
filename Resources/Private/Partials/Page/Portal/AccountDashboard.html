@@ -1,0 +1,89 @@
+<f:comment>
+polski.berlin - TYPO3 Extension
+
+Author: Dipl.-Inform. Michał Murawicki
+Rights holder: Roter Ballonchen-Club e.V.
+
+SPDX-License-Identifier: GPL-2.0-or-later
+
+Oprogramowanie powstało w ramach projektu
+"polski.berlin - Informacyjny portal polonijny
+dla Polaków w Berlinie (2026)".
+
+Utwór powstał w ramach zlecania przez Kancelarię
+Senatu realizacji zadań w zakresie opieki nad
+Polonią i Polakami za granicą w 2026 roku.
+
+Projekt współfinansowany ze środków Kancelarii
+Senatu RP za pośrednictwem Fundacji Wolność
+i Demokracja, w ramach konkursu
+"Senat - Polonia 2026".
+</f:comment><nav class="pb-account-nav" aria-label="Sekcje mojego konta">
+    <f:for each="{a.tabs}" as="tab">
+        <f:if condition="{tab.active}"><f:then><a href="{tab.url}" aria-current="page">{tab.label}</a></f:then>
+        <f:else><a href="{tab.url}">{tab.label}</a></f:else></f:if>
+    </f:for>
+</nav>
+<f:switch expression="{a.tab}">
+<f:case value="przeglad">
+<section id="przeglad" data-account-panel><h2>Przegląd</h2><div class="pb-account-counts">
+<a href="?tab=wydarzenia#wydarzenia"><strong>{a.counts.liked}</strong>Polubione wydarzenia</a>
+<a href="?tab=wydarzenia#wydarzenia"><strong>{a.counts.attending}</strong>Wezmę udział</a>
+<a href="?tab=organizacje#organizacje"><strong>{a.counts.organization}</strong>Ulubione organizacje</a>
+<a href="?tab=miejsca#miejsca"><strong>{a.counts.place}</strong>Ulubione miejsca</a>
+</div><h3>Najbliższe terminy</h3>
+<f:if condition="{a.upcoming}"><f:then><ul><f:for each="{a.upcoming}" as="event"><li><time datetime="{event.start}">{event.label}</time> · <a href="{event.url}">{event.title}</a></li></f:for></ul></f:then>
+<f:else><p>Tu pojawią się terminy wydarzeń, przy których wybierzesz „Wezmę udział”. <f:link.page pageUid="{portal.links.events}">Przeglądaj wydarzenia</f:link.page></p></f:else></f:if></section>
+</f:case>
+<f:case value="wydarzenia">
+<section id="wydarzenia" data-account-panel>
+    <f:render partial="Portal/AccountList" arguments="{list:a.groups.liked,title:'Polubione wydarzenia',a:a,page:portal.links.events,browse:'Przeglądaj wydarzenia',remove:'Usuń z polubionych'}" />
+    <f:render partial="Portal/AccountList" arguments="{list:a.groups.attending,title:'Wezmę udział',a:a,page:portal.links.events,browse:'Przeglądaj wydarzenia',remove:'Cofnij deklarację udziału'}" />
+    <details data-account-calendar data-url="{a.url}?view=calendar"
+        data-calendar-script="{f:uri.resource(path:'Vendor/fullcalendar-6.1.20/index.global.min.js',extensionName:'Polskiberlin')}"
+        data-calendar-locale="{f:uri.resource(path:'Vendor/fullcalendar-6.1.20/pl.global.min.js',extensionName:'Polskiberlin')}">
+        <summary>Osobisty kalendarz</summary><p role="status" data-calendar-status></p><div data-calendar></div>
+        <noscript><p>Do wyświetlenia kalendarza potrzebny jest JavaScript.</p></noscript>
+    </details>
+</section>
+</f:case>
+<f:case value="organizacje">
+<section id="organizacje" data-account-panel>
+    <f:render partial="Portal/AccountList" arguments="{list:a.groups.organization,title:'Ulubione organizacje',a:a,page:portal.links.organizations,browse:'Przeglądaj organizacje',remove:'Usuń z polubionych'}" />
+    <f:render partial="Portal/AccountMap" arguments="{a:a,kind:'organization'}" />
+</section>
+</f:case>
+<f:case value="miejsca">
+<section id="miejsca" data-account-panel>
+    <f:render partial="Portal/AccountList" arguments="{list:a.groups.place,title:'Ulubione miejsca',a:a,page:portal.links.places,browse:'Przeglądaj miejsca',remove:'Usuń z polubionych'}" />
+    <f:render partial="Portal/AccountMap" arguments="{a:a,kind:'place'}" />
+</section>
+</f:case>
+<f:case value="ustawienia">
+<section id="ustawienia" data-account-panel><h2>Ustawienia konta</h2><p>Adres konta <strong>{a.profile.email}</strong></p>
+<div class="pb-account-box"><h3>Dane opcjonalne</h3>
+<form class="pb-account-form" action="{a.tabUrl}" method="post" >
+    <input type="hidden" name="token" value="{a.token}"><input type="hidden" name="pb_action" value="profile">
+    <label>Imię<input type="text" name="first_name" autocomplete="given-name" value="{a.profile.first_name}" maxlength="50"></label><label>Nazwisko<input type="text" name="last_name" autocomplete="family-name" value="{a.profile.last_name}" maxlength="50"></label><button class="pb-button">Zapisz dane</button>
+</form>
+<details><summary>Zmień adres e-mail</summary><form class="pb-account-form" action="{a.tabUrl}" method="post" >
+    <input type="hidden" name="token" value="{a.token}"><input type="hidden" name="pb_action" value="email">
+    <label>Nowy adres e-mail<input type="email" name="email" autocomplete="email" required></label><label>Aktualne hasło<input type="password" name="current" autocomplete="current-password" required maxlength="512"></label><button class="pb-button">Wyślij link na nowy adres</button>
+</form></details>
+<details><summary>Zmień hasło</summary><form class="pb-account-form" action="{a.tabUrl}" method="post" >
+    <input type="hidden" name="token" value="{a.token}"><input type="hidden" name="pb_action" value="password">
+    <label>Aktualne hasło<input type="password" name="current" autocomplete="current-password" required maxlength="512"></label>
+    <f:render partial="Portal/NewPassword" arguments="{a:a, label:'Nowe hasło', name:'password', repeatLabel:'Powtórz nowe hasło', repeat:'repeat', hint:'pb-change-password-hint'}" />
+    <button class="pb-button">Zmień hasło</button>
+</form></details>
+<details><summary>Usuń konto</summary><p>Usunięcie konta i wszystkich prywatnych interakcji jest trwałe. Wyślemy link do końcowego potwierdzenia.</p>
+<form class="pb-account-form" action="{a.tabUrl}" method="post" >
+    <input type="hidden" name="token" value="{a.token}"><input type="hidden" name="pb_action" value="delete">
+    <label>Aktualne hasło<input type="password" name="current" autocomplete="current-password" required maxlength="512"></label><label class="pb-account-check"><input type="checkbox" required name="accept_delete" value="1"> Rozumiem skutki usunięcia konta.</label><button class="pb-button">Rozpocznij usuwanie konta</button>
+</form></details>
+<form class="pb-account-form" action="{a.tabUrl}" method="post" >
+    <input type="hidden" name="token" value="{a.token}"><input type="hidden" name="pb_action" value="logout">
+    <button class="pb-button">Wyloguj się</button>
+</form></div></section>
+</f:case>
+</f:switch>

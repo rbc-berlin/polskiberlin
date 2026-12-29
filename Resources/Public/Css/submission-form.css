@@ -1,0 +1,35 @@
+/**
+ * polski.berlin - TYPO3 Extension
+ *
+ * Author: Dipl.-Inform. Michał Murawicki
+ * Rights holder: Roter Ballonchen-Club e.V.
+ *
+ * SPDX-License-Identifier: GPL-2.0-or-later
+ *
+ * Oprogramowanie powstało w ramach projektu
+ * "polski.berlin - Informacyjny portal polonijny
+ * dla Polaków w Berlinie (2026)".
+ *
+ * Utwór powstał w ramach zlecania przez Kancelarię
+ * Senatu realizacji zadań w zakresie opieki nad
+ * Polonią i Polakami za granicą w 2026 roku.
+ *
+ * Projekt współfinansowany ze środków Kancelarii
+ * Senatu RP za pośrednictwem Fundacji Wolność
+ * i Demokracja, w ramach konkursu
+ * "Senat - Polonia 2026".
+ */
+.pb-public-form {max-width: 48rem;margin: 1.5rem 0 4rem;}
+.pb-public-form fieldset {min-width:0;border:1px solid #dcd7d0;border-radius:.65rem;padding:clamp(1rem,3vw,1.75rem);margin:1.6rem 0;}
+.pb-public-form legend {float:none;width:auto;padding:0 .4rem;font-weight:650;font-size:1.2rem;}
+.pb-public-form label:not(.pb-form-check) {display:grid;gap:.35rem;margin:.9rem 0;font-weight:600;}
+.pb-public-form :is(input:not([type=checkbox]), select, textarea) {width:100%;min-width:0;min-height:2.7rem;border:1px solid #827c75;border-radius:.35rem;padding:.55rem .7rem;font:inherit;background:white;color:#262322;}
+.pb-public-form textarea {min-height:7rem;}
+.pb-form-row {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:0 1rem;}
+.pb-public-form details {margin:.7rem 0;}
+.pb-form-check {display:flex;align-items:baseline;gap:.65rem;margin:.65rem 0;}
+.pb-public-form [hidden] {display:none!important;}
+.pb-form-trap {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);}
+.pb-form-error {border-left:4px solid #ab1828;background:#fff3f3;padding:1rem;}
+.pb-public-form [data-remove] {display:block;margin:.6rem 0 0;}
+.pb-submission-login-actions{display:flex;flex-wrap:wrap;gap:.75rem}

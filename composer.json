@@ -1,0 +1,41 @@
+{
+    "name": "rbc/polskiberlin",
+    "type": "typo3-cms-extension",
+    "description": "polski.berlin",
+    "homepage": "https://polski.berlin",
+    "license": "GPL-2.0-or-later",
+    "keywords": [
+        "TYPO3 CMS"
+    ],
+    "version": "1.0.0",
+    "authors": [
+        {
+            "name": "Dipl.-Inform. Michał Murawicki",
+            "homepage": "https://polski.berlin"
+        }
+    ],
+    "require": {
+        "php": "^8.2",
+        "typo3/cms-core": "^14.3",
+        "typo3/cms-redirects": "^14.3",
+        "bk2k/bootstrap-package": "^16.0",
+        "tpwd/ke_search": "^7.5",
+        "evoweb/sf-register": "^14.0.4"
+    },
+    "autoload": {
+        "psr-4": {
+            "Rbc\\Polskiberlin\\": "Classes/"
+        }
+    },
+    "extra": {
+        "typo3/cms": {
+            "extension-key": "polskiberlin",
+            "Package": {
+                "providesPackages": {}
+            }
+        }
+    },
+    "support": {
+        "source": "https://github.com/rbc-berlin/polskiberlin"
+    }
+}

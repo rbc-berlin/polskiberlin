@@ -1,0 +1,31 @@
+<f:comment>
+polski.berlin - TYPO3 Extension
+
+Author: Dipl.-Inform. Michał Murawicki
+Rights holder: Roter Ballonchen-Club e.V.
+
+SPDX-License-Identifier: GPL-2.0-or-later
+
+Oprogramowanie powstało w ramach projektu
+"polski.berlin - Informacyjny portal polonijny
+dla Polaków w Berlinie (2026)".
+
+Utwór powstał w ramach zlecania przez Kancelarię
+Senatu realizacji zadań w zakresie opieki nad
+Polonią i Polakami za granicą w 2026 roku.
+
+Projekt współfinansowany ze środków Kancelarii
+Senatu RP za pośrednictwem Fundacji Wolność
+i Demokracja, w ramach konkursu
+"Senat - Polonia 2026".
+</f:comment>{namespace pb=Rbc\Polskiberlin\ViewHelpers}
+<f:variable name="picture" value="{pb:publicImage(image:file, profile:'editorial', variants:variants)}" />
+<f:if condition="{picture.native}">
+    <f:then><pb:publicImage image="{file}" profile="native"><f:render partial="Media/Rendering/Image" arguments="{file:file, data:data, settings:settings, variants:variants}" /></pb:publicImage></f:then>
+    <f:else>
+        <f:if condition="{picture.src}">
+            <f:then><picture><img src="{picture.src}" srcset="{picture.srcset}" sizes="{picture.sizes}" width="{picture.width}" height="{picture.height}" alt="{picture.alt}" title="{picture.title}" loading="lazy" decoding="async" /></picture></f:then>
+            <f:else><f:image image="{file}" loading="lazy" decoding="async" /></f:else>
+        </f:if>
+    </f:else>
+</f:if>

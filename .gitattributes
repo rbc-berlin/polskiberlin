@@ -1,0 +1,19 @@
+# Wyłączenia dla ewentualnego przyszłego git archive. Nie inicjuje Git.
+/Resources/Public/Images/rbc.png export-ignore
+/Resources/Public/Images/logo_senat_polonia_2026.png export-ignore
+/Resources/Public/Images/polskie_znaki.png export-ignore
+/Resources/Public/Images/Responsive/rbc-120.webp export-ignore
+/Resources/Public/Images/Responsive/rbc-250.webp export-ignore
+/Resources/Public/Images/Responsive/senat-112.webp export-ignore
+/Resources/Public/Images/Responsive/senat-200.webp export-ignore
+/Resources/Public/Images/Responsive/symbole-152.webp export-ignore
+/Resources/Public/Images/Responsive/symbole-300.webp export-ignore
+/Resources/Public/Images/logo.svg export-ignore
+/Resources/Public/Images/logo-inverted.svg export-ignore
+/Resources/Public/Icons/logo.svg export-ignore
+/Resources/Public/Icons/logo-inverted.svg export-ignore
+/codex/mockups/** export-ignore
+/codex/tools/demo-media/** export-ignore
+/codex/** export-ignore
+/AGENTS.md export-ignore
+/codex export-ignore

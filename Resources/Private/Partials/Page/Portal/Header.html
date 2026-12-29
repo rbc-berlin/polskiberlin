@@ -1,0 +1,46 @@
+<f:comment>
+polski.berlin - TYPO3 Extension
+
+Author: Dipl.-Inform. Michał Murawicki
+Rights holder: Roter Ballonchen-Club e.V.
+
+SPDX-License-Identifier: GPL-2.0-or-later
+
+Oprogramowanie powstało w ramach projektu
+"polski.berlin - Informacyjny portal polonijny
+dla Polaków w Berlinie (2026)".
+
+Utwór powstał w ramach zlecania przez Kancelarię
+Senatu realizacji zadań w zakresie opieki nad
+Polonią i Polakami za granicą w 2026 roku.
+
+Projekt współfinansowany ze środków Kancelarii
+Senatu RP za pośrednictwem Fundacji Wolność
+i Demokracja, w ramach konkursu
+"Senat - Polonia 2026".
+</f:comment><header class="pb-header">
+    <div class="pb-shell pb-header-inner">
+        <f:link.page pageUid="{portal.root}" class="pb-logo" aria="{label: 'polski.berlin - strona główna'}">
+            <img src="{f:uri.resource(path:'Images/Responsive/logo-230.webp',extensionName:'Polskiberlin')}"
+                srcset="{f:uri.resource(path:'Images/Responsive/logo-230.webp',extensionName:'Polskiberlin')} 230w, {f:uri.resource(path:'Images/polski-berlin.webp',extensionName:'Polskiberlin')} 690w"
+                sizes="min(45vw, 14rem)" width="690" height="200" alt="polski.berlin - Ludzie, miejsca, wydarzenia" decoding="async" />
+        </f:link.page>
+        <button type="button" class="pb-menu-toggle pb-button pb-button-outline" aria-controls="pb-navigation" aria-expanded="false" data-pb-menu>Menu</button>
+        <nav id="pb-navigation" class="pb-navigation" aria-label="Menu główne">
+            <details class="pb-district-menu">
+                <summary>Dzielnice Berlina <span aria-hidden="true">⌄</span></summary>
+                <ul>
+                    <f:for each="{portal.districts}" as="district">
+                        <li><f:link.page pageUid="{district.uid}" aria="{current: '{f:if(condition: district.active, then: \'page\', else: \'false\')}'}">{district.name}</f:link.page></li>
+                    </f:for>
+                </ul>
+            </details>
+            <f:link.page pageUid="{portal.links.calendar}">Kalendarz</f:link.page>
+            <f:link.page pageUid="{portal.links.map}">Mapa</f:link.page>
+            <f:link.page pageUid="{portal.links.organizations}">Organizacje</f:link.page>
+            <f:link.page pageUid="{portal.links.search}" class="pb-search-mark" aria="{label: 'Szukaj w portalu'}"><f:render partial="Portal/Icon" arguments="{icon: 'search'}" /></f:link.page>
+            <f:link.page class="pb-button" pageUid="{portal.links.add}"><span aria-hidden="true">＋</span> Dodaj</f:link.page>
+            <f:cObject typoscriptObjectPath="lib.polskiberlin.accountLink" />
+        </nav>
+    </div>
+</header>

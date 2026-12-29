@@ -1,0 +1,35 @@
+<f:comment>
+polski.berlin - TYPO3 Extension
+
+Author: Dipl.-Inform. Michał Murawicki
+Rights holder: Roter Ballonchen-Club e.V.
+
+SPDX-License-Identifier: GPL-2.0-or-later
+
+Oprogramowanie powstało w ramach projektu
+"polski.berlin - Informacyjny portal polonijny
+dla Polaków w Berlinie (2026)".
+
+Utwór powstał w ramach zlecania przez Kancelarię
+Senatu realizacji zadań w zakresie opieki nad
+Polonią i Polakami za granicą w 2026 roku.
+
+Projekt współfinansowany ze środków Kancelarii
+Senatu RP za pośrednictwem Fundacji Wolność
+i Demokracja, w ramach konkursu
+"Senat - Polonia 2026".
+</f:comment><h2 id="{list.id}">{title}</h2>
+<f:if condition="{list.items}"><f:then><ul class="pb-account-list"><f:for each="{list.items}" as="item"><li>
+<f:if condition="{item.card}"><f:then><f:render partial="Portal/Card" arguments="{card:item.card,row:1,withImages:1}" /></f:then><f:else><p>Wpis jest już niedostępny.</p></f:else></f:if>
+<form class="pb-account-form" action="{list.action}" method="post" >
+    <input type="hidden" name="token" value="{a.token}"><input type="hidden" name="pb_action" value="interaction">
+    <input type="hidden" name="target" value="{item.id}"><input type="hidden" name="kind" value="{item.kind}"><input type="hidden" name="flag" value="{item.flag}"><input type="hidden" name="on" value="0"><button class="pb-button pb-button-outline">{remove}</button>
+</form>
+</li></f:for></ul></f:then><f:else><p>Lista jest pusta. <f:link.page pageUid="{page}">{browse}</f:link.page></p></f:else></f:if>
+<f:if condition="{list.previous} || {list.next}">
+    <nav class="pb-account-pagination" aria-label="{title}">
+        <f:if condition="{list.previous}"><a class="pb-button pb-button-outline" href="{list.previous}">Poprzednia</a></f:if>
+        <span>Strona {list.page}</span>
+        <f:if condition="{list.next}"><a class="pb-button pb-button-outline" href="{list.next}">Następna</a></f:if>
+    </nav>
+</f:if>

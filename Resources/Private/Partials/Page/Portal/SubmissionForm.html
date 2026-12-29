@@ -1,0 +1,93 @@
+<f:comment>
+polski.berlin - TYPO3 Extension
+
+Author: Dipl.-Inform. Michał Murawicki
+Rights holder: Roter Ballonchen-Club e.V.
+
+SPDX-License-Identifier: GPL-2.0-or-later
+
+Oprogramowanie powstało w ramach projektu
+"polski.berlin - Informacyjny portal polonijny
+dla Polaków w Berlinie (2026)".
+
+Utwór powstał w ramach zlecania przez Kancelarię
+Senatu realizacji zadań w zakresie opieki nad
+Polonią i Polakami za granicą w 2026 roku.
+
+Projekt współfinansowany ze środków Kancelarii
+Senatu RP za pośrednictwem Fundacji Wolność
+i Demokracja, w ramach konkursu
+"Senat - Polonia 2026".
+</f:comment><f:asset.css identifier="pb-submission" href="EXT:polskiberlin/Resources/Public/Css/submission-form.css" />
+<f:asset.script identifier="pb-submission" src="EXT:polskiberlin/Resources/Public/JavaScript/submission.js" defer="true" />
+<f:if condition="{form.loginRequired}">
+<f:then>
+    <div class="pb-public-form">
+        <p>Aby dodać wydarzenie, organizację, miejsce lub zaproponować korektę wpisu, zaloguj się. Konto możesz założyć bezpłatnie.</p>
+        <div class="pb-submission-login-actions">
+            <a class="pb-button" href="{form.loginUrl}">Zaloguj się</a>
+            <a class="pb-button pb-button-outline" href="{form.registerUrl}">Zarejestruj się</a>
+        </div>
+    </div>
+</f:then>
+<f:else>
+<f:if condition="{form.success}"><f:then><p role="status" class="pb-notice">{form.success}</p><a href="{form.url}">Otwórz nowy formularz</a></f:then><f:else>
+<div class="pb-public-form">
+<f:if condition="{form.error}"><p class="pb-form-error" role="alert">{form.error}</p></f:if>
+<form action="{form.url}" method="post" enctype="multipart/form-data" data-submission-form>
+<input type="hidden" name="token" value="{form.token}">
+<div class="pb-form-trap" aria-hidden="true"><label>Faks firmy<input name="company_fax" tabindex="-1" autocomplete="off"></label></div>
+<f:if condition="{form.contact}"><f:then>
+<p>Napisz do redakcji polski.berlin.</p>
+<f:if condition="{form.canonical}"><p>Zgłaszana strona: <a href="{form.canonical}">{form.targetTitle}</a></p><input type="hidden" name="kind" value="{form.kind}"><input type="hidden" name="target" value="{form.target}"></f:if>
+<label>Twoje imię<input type="text" name="contact_name" value="{form.values.contact_name}" required maxlength="120" autocomplete="given-name"></label>
+<label>Twój e-mail<input type="email" name="email" value="{form.values.email}" required autocomplete="email"></label><label>Temat<input type="text" name="subject" value="{form.values.subject}" required maxlength="250"></label>
+<label>Wiadomość<textarea name="message" required maxlength="6000">{form.values.message}</textarea></label>
+</f:then><f:else>
+<p>Zgłoś wydarzenie, organizację lub miejsce w polskim Berlinie. Redakcja sprawdzi przesłane informacje przed publikacją.</p>
+<div class="pb-form-row"><label>Rodzaj zgłoszenia<select name="action"><option value="create" {f:if(condition: "{form.action} == 'create'", then: 'selected')}>Nowy wpis</option><option value="correction" {f:if(condition: "{form.action} == 'correction'", then: 'selected')}>Korekta istniejącego wpisu</option></select></label><label>Rodzaj wpisu<select name="kind"><option value="event" {f:if(condition: "{form.kind} == 'event'", then: 'selected')}>Wydarzenie</option><option value="organization" {f:if(condition: "{form.kind} == 'organization'", then: 'selected')}>Organizacja</option><option value="place" {f:if(condition: "{form.kind} == 'place'", then: 'selected')}>Miejsce</option></select></label></div>
+<div data-action="correction"><label>Numer istniejącego wpisu<input type="number" min="1" name="target" value="{form.target}"></label><p>Możesz też otworzyć wpis w katalogu i wybrać „Zaproponuj korektę”. <strong>{form.targetTitle}</strong></p>
+<label>Proponowana nowa nazwa (opcjonalnie)<input type="text" name="proposed_name" value="{form.values.proposed_name}" ></label><label>Proponowany nowy opis (opcjonalnie)<textarea name="proposed_description">{form.values.proposed_description}</textarea></label></div>
+<div data-action="create"><label>Tytuł wydarzenia lub nazwa wpisu<input type="text" name="name" value="{form.values.name}" maxlength="200"></label></div>
+<label><span data-action="create">Opis wpisu</span><span data-action="correction">Opis proponowanej zmiany</span><textarea name="description" required maxlength="6000">{form.values.description}</textarea></label>
+<fieldset data-action="create"><legend>Informacje do katalogu</legend>
+<label>Strona WWW (opcjonalnie)<input type="url" name="website_url" value="{form.values.website_url}" ></label>
+<div data-kinds="event">
+<label>Format wydarzenia<select name="format"><option value="onsite" {f:if(condition: "{form.values.format} == 'onsite'", then: 'selected')}>Stacjonarnie</option><option value="online" {f:if(condition: "{form.values.format} == 'online'", then: 'selected')}>Online</option><option value="hybrid" {f:if(condition: "{form.values.format} == 'hybrid'", then: 'selected')}>Hybrydowo</option></select></label>
+<label>Nazwa organizatora<input type="text" name="organizer" value="{form.values.organizer}" ></label>
+<label data-online>Link do udziału online<input type="url" name="online_url" value="{form.values.online_url}"></label>
+<div data-terms><f:for each="{form.terms}" as="term" iteration="i"><fieldset data-term><legend>Termin wydarzenia</legend>
+<label class="pb-form-check"><input type="checkbox" name="terms[{i.index}][all_day]" value="1" data-all-day {f:if(condition: term.all_day, then: 'checked')}> Całodniowe</label>
+<div class="pb-form-row"><label>Początek - data<input type="date" name="terms[{i.index}][start_date]" value="{term.start_date}"></label><label data-clock>Początek - godzina<input type="time" name="terms[{i.index}][start_time]" value="{term.start_time}"></label></div>
+<details data-clock><summary>Godzina powtarzająca się przy zmianie czasu</summary><label>Początek - wystąpienie<select name="terms[{i.index}][start_fold]"><option value="" {f:if(condition: "{term.start_fold} == ''", then: 'selected')}>Automatycznie</option><option value="earlier" {f:if(condition: "{term.start_fold} == 'earlier'", then: 'selected')}>Pierwsze (czas letni)</option><option value="later" {f:if(condition: "{term.start_fold} == 'later'", then: 'selected')}>Drugie (czas zimowy)</option></select></label></details><div class="pb-form-row"><label>Koniec - data (opcjonalnie)<input type="date" name="terms[{i.index}][end_date]" value="{term.end_date}"></label><label data-clock>Koniec - godzina (opcjonalnie)<input type="time" name="terms[{i.index}][end_time]" value="{term.end_time}"></label></div>
+<details data-clock><summary>Godzina powtarzająca się przy zmianie czasu</summary><label>Koniec - wystąpienie<select name="terms[{i.index}][end_fold]"><option value="" {f:if(condition: "{term.end_fold} == ''", then: 'selected')}>Automatycznie</option><option value="earlier" {f:if(condition: "{term.end_fold} == 'earlier'", then: 'selected')}>Pierwsze (czas letni)</option><option value="later" {f:if(condition: "{term.end_fold} == 'later'", then: 'selected')}>Drugie (czas zimowy)</option></select></label></details><small>Podaj czas berliński. Gdy nie znasz końca, pozostaw oba pola końcowe puste. Dla wydarzenia całodniowego wybierz ostatni dzień włącznie.</small>
+<div data-term-location>
+    <label class="pb-form-check"><input type="checkbox" name="terms[{i.index}][own_venue]" value="1" data-own-venue {f:if(condition: term.own_venue, then: 'checked')}> Ten termin ma inne miejsce</label>
+    <div data-term-venue>
+        <label>Miejsce lub wskazówki lokalizacyjne<input type="text" name="terms[{i.index}][location]" value="{term.location}" maxlength="500"></label>
+        <f:render partial="Portal/EventVenue" arguments="{prefix: 'terms[{i.index}][venue]', venue: term.venue, districts: form.districts}" />
+    </div>
+</div>
+<button type="button" data-remove>Usuń termin</button>
+</fieldset></f:for></div><button class="pb-button pb-button-outline" type="button" data-add-term>Dodaj kolejny termin</button>
+<label>Cena (opcjonalnie)<input type="text" name="price" value="{form.values.price}" ></label><label>Tematyka (opcjonalnie)<input type="text" name="topic" value="{form.values.topic}" ></label><label>Dla kogo (opcjonalnie)<input type="text" name="audience" value="{form.values.audience}" ></label></div>
+<div data-kinds="event place" data-location><label>Miejsce lub wskazówki lokalizacyjne<input type="text" name="location" value="{form.values.location}" ></label></div>
+<details data-event-venue><summary>Adres lub współrzędne wydarzenia (opcjonalnie)</summary>
+    <f:render partial="Portal/EventVenue" arguments="{prefix: 'venue', venue: form.venue, districts: form.districts}" />
+</details>
+<div data-kinds="place organization"><label>Typ miejsca lub organizacji (opcjonalnie)<input type="text" name="type_hint" value="{form.values.type_hint}" ></label></div>
+<div data-kinds="place"><label>Ulica (opcjonalnie)<input type="text" name="street" value="{form.values.street}" ></label><label>Informacje o dostępności (opcjonalnie)<input type="text" name="accessibility_note" value="{form.values.accessibility_note}" ></label></div>
+<div data-kinds="organization"><label>Publiczny e-mail organizacji (opcjonalnie)<input type="email" name="public_email" value="{form.values.public_email}" ></label><label>Publiczny telefon (opcjonalnie)<input type="tel" name="public_phone" value="{form.values.public_phone}" ></label>
+<details><summary>Dzielnice działalności (opcjonalnie)</summary><f:for each="{form.districts}" key="code" as="district"><label class="pb-form-check"><input type="checkbox" name="districts[]" value="{code}" {f:if(condition: form.selectedDistricts.{code}, then: 'checked')}>{district}</label></f:for></details></div>
+</fieldset>
+<fieldset><legend>Zdjęcie lub plakat (opcjonalnie)</legend><label>Jeden plik JPEG, PNG lub WebP do 5 MB<input type="file" name="photo" accept="image/jpeg,image/png,image/webp"></label>
+<label class="pb-form-check"><input type="checkbox" name="rights" value="1"> Mam prawo udostępnić to zdjęcie do publikacji w portalu.</label></fieldset>
+<fieldset><legend>Prywatny kontakt dla redakcji</legend><p>Ten adres służy do kontaktu w sprawie zgłoszenia.</p>
+<label>Prywatny e-mail<input type="email" name="email" value="{form.values.email}" required autocomplete="email"></label><label>Imię (opcjonalnie)<input type="text" name="contact_name" value="{form.values.contact_name}" maxlength="120"></label></fieldset>
+</f:else></f:if>
+<p><f:link.page pageUid="{portal.links.privacy}">Polityka prywatności</f:link.page></p>
+<label class="pb-form-check"><input type="checkbox" name="privacy_accepted" value="1" required {f:if(condition: "{form.values.privacy_accepted} == '1'", then: 'checked')}> Akceptuję politykę prywatności serwisu polski.berlin</label>
+<button class="pb-button" type="submit">{f:if(condition: form.contact, then: 'Wyślij wiadomość', else: 'Wyślij zgłoszenie')}</button>
+</form></div></f:else></f:if>
+</f:else>
+</f:if>

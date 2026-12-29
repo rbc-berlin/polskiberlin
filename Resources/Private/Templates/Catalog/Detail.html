@@ -1,0 +1,184 @@
+<f:comment>
+polski.berlin - TYPO3 Extension
+
+Author: Dipl.-Inform. Michał Murawicki
+Rights holder: Roter Ballonchen-Club e.V.
+
+SPDX-License-Identifier: GPL-2.0-or-later
+
+Oprogramowanie powstało w ramach projektu
+"polski.berlin - Informacyjny portal polonijny
+dla Polaków w Berlinie (2026)".
+
+Utwór powstał w ramach zlecania przez Kancelarię
+Senatu realizacji zadań w zakresie opieki nad
+Polonią i Polakami za granicą w 2026 roku.
+
+Projekt współfinansowany ze środków Kancelarii
+Senatu RP za pośrednictwem Fundacji Wolność
+i Demokracja, w ramach konkursu
+"Senat - Polonia 2026".
+</f:comment><f:comment>
+Zewnętrzne ikony platform są ładowane z Bootstrap Package; prawa do znaków podmiotów trzecich nie są objęte licencją projektu. Zob. THIRD_PARTY_NOTICES.md.
+</f:comment>{namespace pb=Rbc\Polskiberlin\ViewHelpers}
+<f:asset.css identifier="pb-detail" href="EXT:polskiberlin/Resources/Public/Css/catalog-detail.css" />
+<nav class="pb-crumb" aria-label="Ścieżka nawigacji">
+    <f:link.page pageUid="{root}">Strona główna</f:link.page> <span aria-hidden="true">/</span> <a href="{listUrl}">{section.title}</a> <span aria-hidden="true">/</span> <span aria-current="page">{record.name}</span>
+</nav>
+<article class="pb-detail">
+    <div class="pb-detail-body">
+        <h1 class="pb-serif">{record.name}</h1>
+        <f:if condition="{record.summary}"><p class="pb-intro">{record.summary}</p></f:if>
+        <f:if condition="{record.awaitingNewDate}">
+            <p class="pb-notice"><strong>Wydarzenie przełożone.</strong> Nowy termin nie został jeszcze ogłoszony.</p>
+        </f:if>
+        <f:if condition="{record.statusNote}"><p class="pb-notice">{record.statusNote}</p></f:if>
+        <f:variable name="mainImage" value="{pb:publicImage(image:record.mainImage, profile:'hero')}" />
+        <f:if condition="{mainImage.src}">
+            <figure class="pb-detail-image">
+                <f:render partial="Portal/ResponsiveImage" arguments="{image:mainImage, hero:1}" />
+                <f:if condition="{record.mainImage.originalResource.description}"><figcaption>{record.mainImage.originalResource.description}</figcaption></f:if>
+            </figure>
+        </f:if>
+        <section class="pb-prose">
+            <h2><f:switch expression="{kind}"><f:case value="event">O wydarzeniu</f:case><f:case value="organization">O organizacji</f:case><f:defaultCase>O miejscu</f:defaultCase></f:switch></h2>
+            <f:format.html>{record.description}</f:format.html>
+        </section>
+        <f:if condition="{record.programNote}">
+            <section class="pb-prose"><h2>Program</h2><f:format.html>{record.programNote}</f:format.html></section>
+        </f:if>
+        <f:if condition="{record.mission}"><section class="pb-prose"><h2>Misja</h2><p>{record.mission}</p></section></f:if>
+        <f:if condition="{record.services}"><section class="pb-prose"><h2>Działalność i oferta</h2><p>{record.services}</p></section></f:if>
+        <f:if condition="{record.topicCategories}">
+            <section class="pb-prose">
+                <h2>Tematyka</h2>
+                <ul class="pb-tags"><f:for each="{record.topicCategories}" as="category"><li>{category.title}</li></f:for></ul>
+            </section>
+        </f:if>
+        <f:if condition="{record.gallery}">
+            <section class="pb-prose"><h2>Galeria</h2>
+                <div class="pb-gallery">
+                    <f:for each="{record.gallery}" as="image">
+                        <f:variable name="galleryImage" value="{pb:publicImage(image:image, profile:'gallery')}" />
+                        <f:if condition="{galleryImage.src}"><figure>
+                            <f:render partial="Portal/ResponsiveImage" arguments="{image:galleryImage}" />
+                            <f:if condition="{image.originalResource.description}"><figcaption>{image.originalResource.description}</figcaption></f:if>
+                        </figure></f:if>
+                    </f:for>
+                </div>
+            </section>
+        </f:if>
+    </div>
+    <aside class="pb-detail-aside" aria-label="Informacje szczegółowe">
+        <f:if condition="{terms}">
+            <section class="pb-detail-section"><h2 id="pb-terms-title">Terminy<f:if condition="{terms -> f:count()} > 1"> ({terms -> f:count()})</f:if></h2>
+                <div class="pb-terms" data-pb-terms aria-labelledby="pb-terms-title" role="region">
+                    <f:for each="{terms}" as="term">
+                        <div class="pb-detail-panel">
+                            <f:render partial="Portal/Icon" arguments="{icon: 'calendar'}" />
+                            <div>
+                                <strong><time datetime="{term.iso}">{term.day}</time></strong>
+                                <div>{term.time}</div>
+                                <f:if condition="{term.placeUrl}">
+                                    <f:then><a href="{term.placeUrl}">{term.place}</a></f:then>
+                                    <f:else>{term.place}</f:else>
+                                </f:if>
+                                <f:if condition="{term.address}"><div>{term.address}</div></f:if>
+                                <f:if condition="{term.locationNote}"><div>{term.locationNote}</div></f:if>
+                                <f:if condition="{term.onlineUrl}">
+                                    <f:then><a href="{term.onlineUrl}" target="{f:if(condition: term.external, then: '_blank', else: '_self')}" rel="{f:if(condition: term.external, then: externalRel)}">Dołącz online</a></f:then>
+                                    <f:else><f:if condition="{record.format} == 'online' || {record.format} == 'hybrid'"><div>Link do udziału online nie został podany.</div></f:if></f:else>
+                                </f:if>
+                                <f:if condition="{term.note}"><p>{term.note}</p></f:if>
+                            </div>
+                        </div>
+                    </f:for>
+                </div>
+            </section>
+        </f:if>
+        <f:if condition="{record.unlistedOrganizerName}">
+            <div class="pb-detail-panel"><f:render partial="Portal/Icon" arguments="{icon: 'people'}" /><div><strong>Organizator</strong><div>{record.unlistedOrganizerName}</div></div></div>
+        </f:if>
+        <f:if condition="{properties}">
+            <section class="pb-detail-section"><h2>Informacje</h2>
+                <dl class="pb-properties">
+                    <f:for each="{properties}" as="value" key="label"><div><dt>{label}</dt><dd>{value}</dd></div></f:for>
+                    <f:if condition="{record.audienceCategories}"><div><dt>Odbiorcy</dt><dd><ul><f:for each="{record.audienceCategories}" as="category"><li>{category.title}</li></f:for></ul></dd></div></f:if>
+                </dl>
+            </section>
+        </f:if>
+        <f:if condition="{contact} || {profiles}">
+            <section class="pb-detail-section"><h2>{f:if(condition: '{kind} == \'event\'', then: 'Linki', else: 'Kontakt')}</h2>
+                <f:if condition="{contact}">
+                    <ul class="pb-contact">
+                        <f:for each="{contact}" as="link">
+                            <li><f:if condition="{link.external}">
+                                <f:then><a href="{link.url}" target="_blank" rel="{externalRel}">{link.text}</a></f:then>
+                                <f:else><a href="{link.url}">{link.text}</a></f:else>
+                            </f:if></li>
+                        </f:for>
+                    </ul>
+                </f:if>
+                <f:if condition="{profiles}">
+                    <ul class="pb-profiles" aria-label="Media społecznościowe">
+                        <f:for each="{profiles}" as="profile">
+                            <li><a href="{profile.url}" target="{f:if(condition: profile.external, then: '_blank', else: '_self')}"
+                                rel="{f:if(condition: profile.external, then: externalRel)}" aria-label="{profile.label}" title="{profile.label}">
+                                <f:switch expression="{profile.icon}">
+                                    <f:case value="tiktok"><span class="pb-profile-label">TikTok</span></f:case>
+                                    <f:case value="other"><f:render partial="Portal/Icon" arguments="{icon:'share'}" /></f:case>
+                                    <f:defaultCase><img width="26" height="26" alt="" src="{f:uri.resource(path:'Icons/BootstrapPackageIcon/{profile.icon}.svg',extensionName:'BootstrapPackage')}" /></f:defaultCase>
+                                </f:switch>
+                            </a></li>
+                        </f:for>
+                    </ul>
+                </f:if>
+            </section>
+        </f:if>
+        <f:if condition="{localities}">
+            <section class="pb-detail-section"><h2>Lokalizacja</h2>
+                <f:for each="{localities}" as="place">
+                    <div class="pb-detail-panel">
+                        <f:render partial="Portal/Icon" arguments="{icon: 'pin'}" />
+                        <div>
+                            <f:if condition="{place.url}"><strong><a href="{place.url}">{place.name}</a></strong></f:if>
+                            <f:if condition="{place.role}"><div>{place.role} <f:if condition="{place.primary}">(główna lokalizacja)</f:if></div></f:if>
+                            <f:if condition="{place.address}"><div>{place.address}</div></f:if>
+                            <f:if condition="{place.access}"><div>{place.access}</div></f:if>
+                        </div>
+                    </div>
+                </f:for>
+            </section>
+        </f:if>
+        <f:if condition="{mapPoints}">
+            <section class="pb-detail-section pb-mini-map" data-pb-map="{mapPoints}" data-style="{mapStyle}"
+                data-map-module="{f:uri.resource(path:'Vendor/maplibre-6.0.0/maplibre-gl.mjs',extensionName:'Polskiberlin')}"
+                data-map-css="{f:uri.resource(path:'Vendor/maplibre-6.0.0/maplibre-gl.css',extensionName:'Polskiberlin')}">
+                <h2>Na mapie</h2>
+                <div class="pb-mini-surface" aria-label="Mapa lokalizacji"></div>
+                <p role="status">Wczytywanie mapy...</p>
+            </section>
+            <script type="module" src="{f:uri.resource(path:'JavaScript/detail-map.js',extensionName:'Polskiberlin')}"></script>
+        </f:if>
+        <script type="module" src="{f:uri.resource(path:'JavaScript/account-ui.js',extensionName:'Polskiberlin')}?v=perf02c"></script>
+        <f:asset.css identifier="pb-account" href="EXT:polskiberlin/Resources/Public/Css/account-ui.css" />
+        <f:cObject typoscriptObjectPath="lib.polskiberlin.interactions" data="{kind:kind, uid:record.uid}" />
+        <f:if condition="{kind} == 'event'"><p class="pb-interaction-note">Udział deklarujesz niewiążąco. Organizator nie otrzymuje zgłoszenia.</p></f:if>
+        <div class="pb-share">
+            <div class="pb-detail-actions">
+                <a class="pb-button pb-button-outline" href="{reportUrl}">Zgłoś błąd</a>
+                <a class="pb-button pb-button-outline" href="{correctionUrl}">Zaproponuj korektę</a>
+                <button class="pb-button pb-button-outline" type="button" data-pb-share="{canonical}"><f:render partial="Portal/Icon" arguments="{icon: 'share'}" /> Udostępnij</button>
+            </div>
+            <p role="status"></p>
+        </div>
+    </aside>
+</article>
+<f:for each="{related}" as="group">
+    <section class="pb-widget">
+        <div class="pb-section-header"><h2>{group.title}</h2></div>
+        <div class="pb-card-grid">
+            <f:for each="{group.cards}" as="card"><f:render partial="Portal/Card" arguments="{card: card, withImages: 1}" /></f:for>
+        </div>
+    </section>
+</f:for>

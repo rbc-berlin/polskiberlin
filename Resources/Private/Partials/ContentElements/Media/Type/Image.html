@@ -1,0 +1,63 @@
+<f:comment>
+polski.berlin - TYPO3 Extension
+
+Author: Dipl.-Inform. Michał Murawicki
+Rights holder: Roter Ballonchen-Club e.V.
+
+SPDX-License-Identifier: GPL-2.0-or-later
+
+Oprogramowanie powstało w ramach projektu
+"polski.berlin - Informacyjny portal polonijny
+dla Polaków w Berlinie (2026)".
+
+Utwór powstał w ramach zlecania przez Kancelarię
+Senatu realizacji zadań w zakresie opieki nad
+Polonią i Polakami za granicą w 2026 roku.
+
+Projekt współfinansowany ze środków Kancelarii
+Senatu RP za pośrednictwem Fundacji Wolność
+i Demokracja, w ramach konkursu
+"Senat - Polonia 2026".
+</f:comment><f:comment>
+Własne modyfikacje: GPL-2.0-or-later. Szablon pochodny Bootstrap Package (MIT), Copyright (c) 2014 Benjamin Kott, http://www.bk2k.info. Pełna licencja pierwotna: LICENSES/Bootstrap-Package-MIT.txt.
+</f:comment>{namespace pb=Rbc\Polskiberlin\ViewHelpers}
+{namespace bk2k=BK2K\BootstrapPackage\ViewHelpers}
+<f:if condition="{pb:publicImage(image:file, profile:'visibility')}">
+    <figure class="image">
+        <f:if condition="{file.properties.link}">
+            <f:then>
+                <f:link.typolink parameter="{file.properties.link}" title="{file.properties.title}">
+                    <f:render partial="Media/Rendering/PortalImage" arguments="{file:file, data:data, settings:settings, variants:variants}" />
+                </f:link.typolink>
+            </f:then>
+            <f:else>
+                <f:if condition="{data.image_zoom}">
+                    <f:then>
+                        <f:asset.script identifier="pb-photoswipe-core" src="EXT:bootstrap_package/Resources/Public/Contrib/photoswipe/photoswipe.umd.min.js" defer="true" />
+                        <f:asset.script identifier="pb-photoswipe-ui" src="EXT:bootstrap_package/Resources/Public/Contrib/photoswipe/photoswipe-lightbox.umd.min.js" defer="true" />
+                        <f:asset.script identifier="pb-photoswipe-caption" src="EXT:bootstrap_package/Resources/Public/Contrib/photoswipe/photoswipe-dynamic-caption-plugin.umd.min.js" defer="true" />
+                        <f:asset.script identifier="pb-bootstrap-lightbox" src="EXT:bootstrap_package/Resources/Public/JavaScript/Dist/bootstrap.lightbox.min.js" defer="true" />
+                        <bk2k:link.lightbox image="{file}" maxHeight="{settings.lightbox.image.maxHeight}"
+                            maxWidth="{settings.lightbox.image.maxWidth}" class="{settings.lightbox.cssClass}"
+                            rel="{settings.lightbox.prefix}-{data.uid}" lightbox-title="{file.properties.title}"
+                            lightbox-alt="{file.properties.alternative}" lightbox-caption="{file.properties.description}">
+                            <span class="visually-hidden">
+                                <f:if condition="{file.properties.alternative}">
+                                    <f:then><f:translate key="lightbox.screenreader.alternative.prefix" extensionName="bootstrap_package" /></f:then>
+                                    <f:else><f:translate key="lightbox.screenreader.label" extensionName="bootstrap_package" /></f:else>
+                                </f:if>
+                            </span>
+                            <f:render partial="Media/Rendering/PortalImage" arguments="{file:file, data:data, settings:settings, variants:variants}" />
+                        </bk2k:link.lightbox>
+                    </f:then>
+                    <f:else>
+                        <f:render partial="Media/Rendering/PortalImage" arguments="{file:file, data:data, settings:settings, variants:variants}" />
+                    </f:else>
+                </f:if>
+            </f:else>
+        </f:if>
+        <f:if condition="{file.properties.description}">
+            <figcaption class="caption"><f:format.nl2br>{file.properties.description}</f:format.nl2br></figcaption>
+        </f:if>
+    </figure>
+</f:if>

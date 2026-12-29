@@ -1,0 +1,41 @@
+# polski.berlin - TYPO3 Extension
+#
+# Author: Dipl.-Inform. Michał Murawicki
+# Rights holder: Roter Ballonchen-Club e.V.
+#
+# SPDX-License-Identifier: GPL-2.0-or-later
+#
+# Oprogramowanie powstało w ramach projektu
+# "polski.berlin - Informacyjny portal polonijny
+# dla Polaków w Berlinie (2026)".
+#
+# Utwór powstał w ramach zlecania przez Kancelarię
+# Senatu realizacji zadań w zakresie opieki nad
+# Polonią i Polakami za granicą w 2026 roku.
+#
+# Projekt współfinansowany ze środków Kancelarii
+# Senatu RP za pośrednictwem Fundacji Wolność
+# i Demokracja, w ramach konkursu
+# "Senat - Polonia 2026".
+
+# Oznaczenie obejmuje autorskie zmiany polski.berlin; pozostałości szkieletu Sitepackage Builder zachowują MIT (LICENSES/Sitepackage-Builder-MIT.txt).
+
+plugin.bootstrap_package.view.layoutRootPath: 'EXT:polskiberlin/Resources/Private/Layouts/'
+plugin.bootstrap_package.view.partialRootPath: 'EXT:polskiberlin/Resources/Private/Partials/'
+plugin.bootstrap_package.view.templateRootPath: 'EXT:polskiberlin/Resources/Private/Templates/'
+
+plugin.bootstrap_package_contentelements.view.layoutRootPath: 'EXT:polskiberlin/Resources/Private/Layouts/ContentElements/'
+plugin.bootstrap_package_contentelements.view.partialRootPath: 'EXT:polskiberlin/Resources/Private/Partials/ContentElements/'
+plugin.bootstrap_package_contentelements.view.templateRootPath: 'EXT:polskiberlin/Resources/Private/Templates/ContentElements/'
+
+page.logo.file: 'EXT:polskiberlin/Resources/Public/Images/polski-berlin.webp'
+page.logo.fileInverted: 'EXT:polskiberlin/Resources/Public/Images/polski-berlin.webp'
+page.logo.width: 192
+page.logo.alt: 'Logo polski.berlin'
+page.logo.linktitle: 'polski.berlin'
+
+page.favicon.file: 'EXT:polskiberlin/Resources/Public/Icons/favicon.ico'
+
+page.fluidtemplate.layoutRootPath: 'EXT:polskiberlin/Resources/Private/Layouts/Page/'
+page.fluidtemplate.partialRootPath: 'EXT:polskiberlin/Resources/Private/Partials/Page/'
+page.fluidtemplate.templateRootPath: 'EXT:polskiberlin/Resources/Private/Templates/Page/'

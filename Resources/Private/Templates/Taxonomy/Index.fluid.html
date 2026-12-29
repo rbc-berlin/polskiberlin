@@ -1,0 +1,52 @@
+<f:comment>
+polski.berlin - TYPO3 Extension
+
+Author: Dipl.-Inform. Michał Murawicki
+Rights holder: Roter Ballonchen-Club e.V.
+
+SPDX-License-Identifier: GPL-2.0-or-later
+
+Oprogramowanie powstało w ramach projektu
+"polski.berlin - Informacyjny portal polonijny
+dla Polaków w Berlinie (2026)".
+
+Utwór powstał w ramach zlecania przez Kancelarię
+Senatu realizacji zadań w zakresie opieki nad
+Polonią i Polakami za granicą w 2026 roku.
+
+Projekt współfinansowany ze środków Kancelarii
+Senatu RP za pośrednictwem Fundacji Wolność
+i Demokracja, w ramach konkursu
+"Senat - Polonia 2026".
+</f:comment><f:layout name="Module" />
+<f:section name="Content">
+    <h1>Taksonomia polski.berlin</h1>
+    <f:if condition="{problem}">
+        <div class="alert alert-danger" role="alert">{problem}</div>
+    </f:if>
+    <f:if condition="{result}">
+        <p><f:if condition="{applied}"><f:then>Synchronizacja zweryfikowana po zapisie.</f:then><f:else>Podgląd synchronizacji.</f:else></f:if></p>
+        <dl>
+            <dt>Magazyn kategorii</dt><dd>{result.pid}</dd>
+            <dt>Węzły w słowniku</dt><dd>{result.nodes}</dd>
+            <dt>Nowe kategorie</dt><dd>{result.creates}</dd>
+            <dt>Aktualizacje etykiet</dt><dd>{result.updates}</dd>
+            <dt>Aktualizacje kodów stron</dt><dd>{result.pageUpdates}</dd>
+        </dl>
+        <details>
+            <summary>Strony dzielnic</summary>
+            <table class="table">
+                <thead><tr><th scope="col">Kod</th><th scope="col">UID strony</th></tr></thead>
+                <tbody>
+                    <f:for each="{result.districtUids}" as="uid" key="code">
+                        <tr><td>{code}</td><td>{uid}</td></tr>
+                    </f:for>
+                </tbody>
+            </table>
+        </details>
+        <form action="{action}" method="post">
+            <input type="hidden" name="formToken" value="{formToken}" />
+            <button type="submit" class="btn btn-primary">Synchronizuj słownik i kody dzielnic</button>
+        </form>
+    </f:if>
+</f:section>

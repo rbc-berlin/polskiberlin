@@ -1,0 +1,50 @@
+<f:comment>
+polski.berlin - TYPO3 Extension
+
+Author: Dipl.-Inform. Michał Murawicki
+Rights holder: Roter Ballonchen-Club e.V.
+
+SPDX-License-Identifier: GPL-2.0-or-later
+
+Oprogramowanie powstało w ramach projektu
+"polski.berlin - Informacyjny portal polonijny
+dla Polaków w Berlinie (2026)".
+
+Utwór powstał w ramach zlecania przez Kancelarię
+Senatu realizacji zadań w zakresie opieki nad
+Polonią i Polakami za granicą w 2026 roku.
+
+Projekt współfinansowany ze środków Kancelarii
+Senatu RP za pośrednictwem Fundacji Wolność
+i Demokracja, w ramach konkursu
+"Senat - Polonia 2026".
+</f:comment>{namespace pb=Rbc\Polskiberlin\ViewHelpers}
+<article class="pb-card{f:if(condition: row, then: ' pb-card-row')}">
+    <f:if condition="{withImages}">
+        <a class="pb-card-media" href="{card.url}" aria-label="{card.action}: {card.record.name}">
+            <f:variable name="cardImage" value="{pb:publicImage(image:card.record.mainImage, profile:'{f:if(condition:row, then:\'row\', else:\'card\')}')}" />
+            <f:if condition="{cardImage.src}">
+                <f:then>
+                    <f:render partial="Portal/ResponsiveImage" arguments="{image:cardImage}" />
+                </f:then>
+                <f:else><f:render partial="Portal/Icon" arguments="{icon: card.icon}" /></f:else>
+            </f:if>
+        </a>
+    </f:if>
+    <div class="pb-card-content">
+        <f:if condition="{card.term.day}">
+            <div class="pb-card-date">
+                <time datetime="{card.term.iso}"><f:render partial="Portal/Icon" arguments="{icon: 'calendar'}" /> <strong>{card.term.startDay}</strong> <span>{card.term.month}</span></time>
+            </div>
+        </f:if>
+        <div class="pb-card-copy">
+            <h3><a href="{card.url}">{card.record.name}</a></h3>
+            <f:if condition="{card.record.summary}"><p>{card.record.summary}</p></f:if>
+            <ul class="pb-card-meta">
+                <f:if condition="{card.category}"><li><f:render partial="Portal/Icon" arguments="{icon: card.icon}" /> {card.category}</li></f:if>
+                <f:if condition="{card.district}"><li><f:render partial="Portal/Icon" arguments="{icon: 'pin'}" /> {card.district}</li></f:if>
+            </ul>
+        </div>
+    </div>
+    <a class="pb-text-link pb-card-action" href="{card.url}" aria-label="{card.action}: {card.record.name}">{card.action} <span aria-hidden="true">→</span></a>
+</article>

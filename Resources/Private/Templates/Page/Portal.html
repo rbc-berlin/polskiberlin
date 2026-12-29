@@ -1,0 +1,68 @@
+<f:comment>
+polski.berlin - TYPO3 Extension
+
+Author: Dipl.-Inform. Michał Murawicki
+Rights holder: Roter Ballonchen-Club e.V.
+
+SPDX-License-Identifier: GPL-2.0-or-later
+
+Oprogramowanie powstało w ramach projektu
+"polski.berlin - Informacyjny portal polonijny
+dla Polaków w Berlinie (2026)".
+
+Utwór powstał w ramach zlecania przez Kancelarię
+Senatu realizacji zadań w zakresie opieki nad
+Polonią i Polakami za granicą w 2026 roku.
+
+Projekt współfinansowany ze środków Kancelarii
+Senatu RP za pośrednictwem Fundacji Wolność
+i Demokracja, w ramach konkursu
+"Senat - Polonia 2026".
+</f:comment><f:layout name="Portal" />
+<f:section name="Main">
+    <f:if condition="{portal.home}">
+        <section class="pb-welcome">
+            <f:if condition="{portal.headline} && {portal.headline} != 'Twój polski Berlin w jednym miejscu'">
+                <f:then><h1>{portal.headline}</h1></f:then>
+                <f:else><h1>Twój <em>polski Berlin</em> w jednym miejscu</h1></f:else>
+            </f:if>
+            <p>{f:if(condition: portal.intro, then: portal.intro, else: 'Wydarzenia, miejsca i organizacje związane z polską społecznością w Berlinie.')}</p>
+            <f:render partial="Portal/SearchPreview" arguments="{portal: portal}" />
+            <f:render partial="Portal/DistrictMap" arguments="{districts: portal.districts, home: 1}" />
+        </section>
+        <div class="pb-entry-grid">
+            <f:render partial="Portal/Entry" arguments="{title: 'Wydarzenia', text: 'Sprawdź, co dzieje się w polskim Berlinie.', label: 'Zobacz wydarzenia', page: portal.links.events, icon: 'calendar'}" />
+            <f:render partial="Portal/Entry" arguments="{title: 'Miejsca', text: 'Odkrywaj miejsca związane z polską społecznością.', label: 'Zobacz miejsca', page: portal.links.places, icon: 'pin'}" />
+            <f:render partial="Portal/Entry" arguments="{title: 'Organizacje polonijne', text: 'Poznaj polskie inicjatywy i instytucje w Berlinie.', label: 'Zobacz organizacje', page: portal.links.organizations, icon: 'people'}" />
+        </div>
+    </f:if>
+    <f:if condition="{portal.district}">
+        <nav class="pb-crumb" aria-label="Ścieżka nawigacji">
+            <f:link.page pageUid="{portal.root}">Strona główna</f:link.page> <span aria-hidden="true">/</span> <f:link.page pageUid="{portal.links.districtIndex}">Dzielnice</f:link.page> <span aria-hidden="true">/</span> <span aria-current="page">{portal.district}</span>
+        </nav>
+        <h1 class="pb-district-heading">{f:if(condition: portal.headline, then: portal.headline, else: portal.district)}</h1>
+        <p class="pb-intro">{f:if(condition: portal.intro, then: portal.intro, else: 'Wydarzenia, miejsca i organizacje związane z polską społecznością w tej dzielnicy.')}</p>
+        <f:render partial="Portal/SearchPreview" arguments="{portal: portal}" />
+        <div class="pb-district-overview">
+            <f:render partial="Portal/DistrictMap" arguments="{districts: portal.districts}" />
+            <f:cObject typoscriptObjectPath="lib.dynamicContent" data="{pageUid: data.uid, colPos: 1}" />
+        </div>
+    </f:if>
+    <f:if condition="{portal.catalog}">
+        <f:cObject typoscriptObjectPath="lib.polskiberlin.catalog" data="{data}" />
+    </f:if>
+    <f:if condition="{portal.explore}">
+        <f:render partial="Portal/Explore" arguments="{x: portal.explore, portal: portal}" />
+    </f:if>
+    <f:if condition="!{portal.account} && !{portal.explore} && !{portal.home} && !{portal.catalog} && !{portal.district}">
+        <nav class="pb-crumb" aria-label="Ścieżka nawigacji"><f:link.page pageUid="{portal.root}">Strona główna</f:link.page> <span aria-hidden="true">/</span> <span aria-current="page">{data.title}</span></nav>
+        <h1>{f:if(condition: portal.headline, then: portal.headline, else: data.title)}</h1>
+        <f:if condition="{portal.intro}"><p class="pb-intro">{portal.intro}</p></f:if>
+        <f:if condition="{data.slug} == '/dzielnica'">
+            <f:render partial="Portal/DistrictMap" arguments="{districts: portal.districts, home: 1}" />
+        </f:if>
+    </f:if>
+    <f:if condition="{portal.account}"><f:render partial="Portal/Account" arguments="{a:portal.account, portal:portal}" /></f:if>
+    <f:if condition="{portal.form}"><f:render partial="Portal/SubmissionForm" arguments="{form: portal.form, portal: portal}" /></f:if>
+    <f:cObject typoscriptObjectPath="lib.dynamicContent" data="{pageUid: data.uid, colPos: 0}" />
+</f:section>

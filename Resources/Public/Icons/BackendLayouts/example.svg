@@ -1,0 +1,26 @@
+<!--
+polski.berlin - TYPO3 Extension
+
+Author: Dipl.-Inform. Michał Murawicki
+Rights holder: Roter Ballonchen-Club e.V.
+
+SPDX-License-Identifier: GPL-2.0-or-later
+
+Oprogramowanie powstało w ramach projektu
+"polski.berlin - Informacyjny portal polonijny
+dla Polaków w Berlinie (2026)".
+
+Utwór powstał w ramach zlecania przez Kancelarię
+Senatu realizacji zadań w zakresie opieki nad
+Polonią i Polakami za granicą w 2026 roku.
+
+Projekt współfinansowany ze środków Kancelarii
+Senatu RP za pośrednictwem Fundacji Wolność
+i Demokracja, w ramach konkursu
+"Senat - Polonia 2026".
+-->
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <rect x="3" y="3" width="58" height="58" rx="3" fill="#ffffff" stroke="#674b4b" stroke-width="2"/>
+  <rect x="9" y="9" width="46" height="46" rx="2" fill="#f3d9db" stroke="#8f363e" stroke-width="2"/>
+  <path d="M16 20h32 M16 31h32 M16 42h24" stroke="#8f363e" stroke-width="3" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,101 @@
+<f:comment>
+polski.berlin - TYPO3 Extension
+
+Author: Dipl.-Inform. Michał Murawicki
+Rights holder: Roter Ballonchen-Club e.V.
+
+SPDX-License-Identifier: GPL-2.0-or-later
+
+Oprogramowanie powstało w ramach projektu
+"polski.berlin - Informacyjny portal polonijny
+dla Polaków w Berlinie (2026)".
+
+Utwór powstał w ramach zlecania przez Kancelarię
+Senatu realizacji zadań w zakresie opieki nad
+Polonią i Polakami za granicą w 2026 roku.
+
+Projekt współfinansowany ze środków Kancelarii
+Senatu RP za pośrednictwem Fundacji Wolność
+i Demokracja, w ramach konkursu
+"Senat - Polonia 2026".
+</f:comment><f:asset.css identifier="pb-explore" href="EXT:polskiberlin/Resources/Public/Css/explore.css" />
+<script type="module" src="{f:uri.resource(path:'JavaScript/explore.js',extensionName:'Polskiberlin')}?v=perf02c"></script>
+<section class="pb-explore" data-mode="{x.mode}" data-api="{x.endpoint}" data-result="{x.json}" data-style="{x.mapStyle}"
+    data-map-module="{f:uri.resource(path:'Vendor/maplibre-6.0.0/maplibre-gl.mjs',extensionName:'Polskiberlin')}"
+    data-map-css="{f:uri.resource(path:'Vendor/maplibre-6.0.0/maplibre-gl.css',extensionName:'Polskiberlin')}"
+    data-calendar-script="{f:uri.resource(path:'Vendor/fullcalendar-6.1.20/index.global.min.js',extensionName:'Polskiberlin')}"
+    data-calendar-locale="{f:uri.resource(path:'Vendor/fullcalendar-6.1.20/pl.global.min.js',extensionName:'Polskiberlin')}">
+    <nav class="pb-crumb" aria-label="Ścieżka nawigacji"><f:link.page pageUid="{portal.root}">Strona główna</f:link.page> / {x.heading}</nav>
+    <h1 class="pb-serif">{f:if(condition: portal.headline, then: portal.headline, else: x.heading)}</h1>
+    <p class="pb-intro">{f:if(condition: portal.intro, then: portal.intro, else: x.intro)}</p>
+    <form class="pb-explore-form" method="get" action="{x.url}">
+        <div class="pb-search">
+            <f:render partial="Portal/Icon" arguments="{icon:'search'}" />
+            <input type="search" name="q" aria-label="Szukana fraza" value="{x.state.q}" maxlength="120" placeholder="Wpisz nazwę, temat lub słowo kluczowe…" />
+            <button class="pb-button">Szukaj</button>
+        </div>
+        <details class="pb-filter-panel" open><summary>Filtry</summary>
+            <f:if condition="{x.mode} != 'calendar'">
+                <fieldset class="pb-kinds"><legend>Rodzaj wyniku</legend>
+                    <f:for each="{x.kinds}" as="kind"><label>
+                        <f:if condition="{kind.checked}"><f:then><input type="checkbox" name="kind[]" value="{kind.value}" checked /></f:then><f:else><input type="checkbox" name="kind[]" value="{kind.value}" /></f:else></f:if>
+                        {kind.label}</label></f:for>
+                </fieldset>
+            </f:if>
+            <div class="pb-filter-fields">
+                <f:render partial="Portal/ExploreSelect" arguments="{s:x.selects.district}" />
+                <f:render partial="Portal/ExploreSelect" arguments="{s:x.selects.topic}" />
+                <f:render partial="Portal/ExploreSelect" arguments="{s:x.selects.audience}" />
+            </div>
+            <details class="pb-more-filters"><summary>Więcej filtrów</summary>
+                <div class="pb-filter-fields">
+                    <f:render partial="Portal/ExploreSelect" arguments="{s:x.selects.categoryType}" />
+                    <f:render partial="Portal/ExploreSelect" arguments="{s:x.selects.format}" />
+                    <f:render partial="Portal/ExploreSelect" arguments="{s:x.selects.price}" />
+                    <f:render partial="Portal/ExploreSelect" arguments="{s:x.selects.sort}" />
+                    <f:if condition="{x.mode} != 'calendar'">
+                        <f:render partial="Portal/ExploreSelect" arguments="{s:x.selects.range}" />
+                        <f:render partial="Portal/ExploreSelect" arguments="{s:x.selects.access}" />
+                        <label>Data od<input type="date" name="from" value="{x.state.from}" /></label>
+                        <label>Data do<input type="date" name="to" value="{x.state.to}" /></label>
+                    </f:if>
+                </div>
+            </details>
+            <div class="pb-filter-actions"><button class="pb-button pb-button-outline" type="submit">Zastosuj filtry</button><a href="{x.url}" data-clear>Wyczyść</a></div>
+        </details>
+    </form>
+    <p role="status" data-status>{x.result.error}</p>
+    <div class="pb-mobile-panels" aria-label="Widok wyników" hidden>
+        <button type="button" data-panel-button="list">Lista</button>
+        <f:if condition="{x.mode} != 'map'"><button type="button" data-panel-button="calendar">Kalendarz</button></f:if>
+        <f:if condition="{x.mode} != 'calendar'"><button type="button" data-panel-button="map">Mapa</button></f:if>
+    </div>
+    <div class="pb-explore-grid">
+        <div class="pb-explore-visuals">
+            <f:if condition="{x.mode} != 'map'"><section data-panel="calendar" class="pb-calendar-panel" aria-label="Kalendarz wydarzeń"><div data-calendar-status role="status"></div><div data-calendar></div><f:if condition="{x.mode} == 'search'"><f:then><div data-agenda></div></f:then><f:else><div data-more-overlay></div></f:else></f:if></section></f:if>
+            <f:if condition="{x.mode} != 'calendar'">
+                <section data-panel="map" aria-label="Mapa katalogowa" class="pb-map-panel">
+                    <div class="pb-map-head"><strong>Mapa wyników</strong><label><input type="checkbox" data-area disabled /> Szukaj na widocznej mapie</label></div>
+                    <div data-map class="pb-map-surface"></div>
+                    <div data-map-status role="status"></div>
+                    <div data-more-overlay></div>
+                    <div class="pb-map-key"><span data-kind="event">Wydarzenie</span><span data-kind="organization">Organizacja</span><span data-kind="place">Miejsce</span><span data-kind="mixed">Wspólny punkt</span></div>
+                </section>
+            </f:if>
+        </div>
+        <section data-panel="list" class="pb-search-list" aria-label="Lista wyników">
+            <h2>Wyniki <span data-count><f:if condition="!{x.result.error}">{x.result.totals.items}</f:if></span></h2>
+            <p data-unit-counts><f:if condition="!{x.result.error}">Lokalizacje na mapie: {x.result.totals.locations} · Terminy: {x.result.totals.occurrences}</f:if></p>
+            <div data-items>
+                <f:for each="{x.result.items}" as="entry">
+                    <article class="pb-hit" data-id="{entry.id}"><f:if condition="{entry.image}"><a class="pb-hit-picture" href="{entry.url}" aria-label="{entry.title}"><img src="{entry.image}" srcset="{entry.imageVariants.srcset}" sizes="{entry.imageVariants.sizes}" width="{entry.imageVariants.width}" height="{entry.imageVariants.height}" alt="" loading="lazy" decoding="async" /></a></f:if><span class="pb-hit-kind" data-kind="{entry.type}">{entry.label}</span>
+                        <h3><a href="{entry.url}">{entry.title}</a></h3><p>{entry.summary}</p><small>{entry.district}</small>
+                    </article>
+                </f:for>
+                <f:if condition="!{x.result.items} && !{x.result.error}"><p class="pb-empty">Brak wyników. Zmień filtry lub wyszukiwaną frazę.</p></f:if>
+            </div>
+            <nav data-pages aria-label="Strony wyników"><f:if condition="{x.prev}"><a href="{x.prev}">Poprzednia</a></f:if>
+                <f:if condition="{x.next}"><a href="{x.next}">Następna</a></f:if></nav>
+        </section>
+    </div>
+</section>

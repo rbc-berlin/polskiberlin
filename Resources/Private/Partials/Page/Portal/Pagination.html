@@ -1,0 +1,33 @@
+<f:comment>
+polski.berlin - TYPO3 Extension
+
+Author: Dipl.-Inform. Michał Murawicki
+Rights holder: Roter Ballonchen-Club e.V.
+
+SPDX-License-Identifier: GPL-2.0-or-later
+
+Oprogramowanie powstało w ramach projektu
+"polski.berlin - Informacyjny portal polonijny
+dla Polaków w Berlinie (2026)".
+
+Utwór powstał w ramach zlecania przez Kancelarię
+Senatu realizacji zadań w zakresie opieki nad
+Polonią i Polakami za granicą w 2026 roku.
+
+Projekt współfinansowany ze środków Kancelarii
+Senatu RP za pośrednictwem Fundacji Wolność
+i Demokracja, w ramach konkursu
+"Senat - Polonia 2026".
+</f:comment><f:if condition="{page.items}">
+    <nav class="pb-pagination" aria-label="Strony wyników">
+        <f:if condition="{page.prev}"><a href="{page.prev}" rel="prev" aria-label="Poprzednia strona">←</a></f:if>
+        <f:for each="{page.items}" as="item">
+            <f:if condition="{item.gap}"><f:then>
+                <span aria-hidden="true">…</span>
+            </f:then><f:else>
+                <f:if condition="{item.active}"><f:then><span aria-current="page">{item.number}</span></f:then><f:else><a href="{item.url}" aria-label="Strona {item.number}">{item.number}</a></f:else></f:if>
+            </f:else></f:if>
+        </f:for>
+        <f:if condition="{page.next}"><a href="{page.next}" rel="next" aria-label="Następna strona">→</a></f:if>
+    </nav>
+</f:if>

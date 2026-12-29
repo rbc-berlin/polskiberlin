@@ -1,0 +1,50 @@
+<f:comment>
+polski.berlin - TYPO3 Extension
+
+Author: Dipl.-Inform. Michał Murawicki
+Rights holder: Roter Ballonchen-Club e.V.
+
+SPDX-License-Identifier: GPL-2.0-or-later
+
+Oprogramowanie powstało w ramach projektu
+"polski.berlin - Informacyjny portal polonijny
+dla Polaków w Berlinie (2026)".
+
+Utwór powstał w ramach zlecania przez Kancelarię
+Senatu realizacji zadań w zakresie opieki nad
+Polonią i Polakami za granicą w 2026 roku.
+
+Projekt współfinansowany ze środków Kancelarii
+Senatu RP za pośrednictwem Fundacji Wolność
+i Demokracja, w ramach konkursu
+"Senat - Polonia 2026".
+</f:comment><figure class="pb-district-map" id="{f:if(condition: home, then:'mapa-dzielnic', else:'mapa-dzielnicy')}">
+    <f:if condition="{districts.0.geometry.path}">
+        <svg viewBox="0 0 720 600" role="group" aria-label="Mapa dwunastu dzielnic Berlina">
+            <f:for each="{districts}" as="district">
+                <a href="{f:uri.page(pageUid: district.uid)}" class="pb-map-district{f:if(condition: district.active, then: ' is-current')}" aria-label="{district.name}" aria-current="{f:if(condition: district.active, then: 'page', else: 'false')}" tabindex="0">
+                    <path d="{district.geometry.path}" fill-rule="evenodd" />
+                </a>
+            </f:for>
+            <g class="pb-map-labels" aria-hidden="true">
+                <f:for each="{districts}" as="district">
+                    <text class="{f:if(condition: district.active, then: 'is-current')}" text-anchor="middle">
+                        <tspan x="{district.geometry.x}" y="{district.geometry.y}">{district.geometry.first}</tspan>
+                        <f:if condition="{district.geometry.second}"><tspan x="{district.geometry.x}" dy="16">{district.geometry.second}</tspan></f:if>
+                    </text>
+                </f:for>
+            </g>
+        </svg>
+        <figcaption>Granice: <a href="https://www.arcgis.com/home/item.html?id=9f5d82911d4545c4be1da8cab89f21ae" target="_blank" rel="nofollow noopener noreferrer">Geoportal Berlin / ALKIS Berlin - Bezirke</a>, <a href="https://www.govdata.de/dl-de/by-2-0" target="_blank" rel="nofollow noopener noreferrer">dl-de/by-2-0</a>. Dane zmienione (uproszczone i przekształcone do SVG).</figcaption>
+    </f:if>
+    <f:if condition="{home}">
+        <details class="pb-map-links">
+            <summary>Dzielnice Berlina - lista</summary>
+            <ul>
+                <f:for each="{districts}" as="district">
+                    <li><f:link.page pageUid="{district.uid}">{district.name}</f:link.page></li>
+                </f:for>
+            </ul>
+        </details>
+    </f:if>
+</figure>

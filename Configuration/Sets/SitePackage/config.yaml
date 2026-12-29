@@ -1,0 +1,4 @@
+name: rbc/polskiberlin
+label: 'polskiberlin'
+dependencies:
+  - bootstrap-package/full

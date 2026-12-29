@@ -1,0 +1,51 @@
+<f:comment>
+polski.berlin - TYPO3 Extension
+
+Author: Dipl.-Inform. Michał Murawicki
+Rights holder: Roter Ballonchen-Club e.V.
+
+SPDX-License-Identifier: GPL-2.0-or-later
+
+Oprogramowanie powstało w ramach projektu
+"polski.berlin - Informacyjny portal polonijny
+dla Polaków w Berlinie (2026)".
+
+Utwór powstał w ramach zlecania przez Kancelarię
+Senatu realizacji zadań w zakresie opieki nad
+Polonią i Polakami za granicą w 2026 roku.
+
+Projekt współfinansowany ze środków Kancelarii
+Senatu RP za pośrednictwem Fundacji Wolność
+i Demokracja, w ramach konkursu
+"Senat - Polonia 2026".
+</f:comment><f:layout name="Module" />
+<f:section name="Content">
+    <h1>Indeks polski.berlin</h1>
+    <f:if condition="{problem}">
+        <div class="alert alert-danger" role="alert">{problem}</div>
+    </f:if>
+    <f:if condition="{pid}">
+        <p>Magazyn indeksu polski.berlin (PID {pid}).</p>
+        <p>Oczekujące partie: <strong>{queue.pending}</strong>.
+            <f:if condition="{queue.pending}">Wiek najstarszej partii: {queue.oldestSeconds} s.</f:if>
+        </p>
+        <f:if condition="{result}">
+            <div class="alert alert-success" role="status">Indeks został zaktualizowany.</div>
+            <dl>
+                <dt>Dokumenty przygotowane w przebiegu</dt><dd>{result.indexed}</dd>
+                <dt>Dodane</dt><dd>{result.added}</dd>
+                <dt>Zmienione</dt><dd>{result.updated}</dd>
+                <dt>Usunięte nieaktualne wpisy</dt><dd>{result.removed}</dd>
+                <dt>Czas przebiegu</dt><dd>{result.ms} ms</dd>
+            </dl>
+        </f:if>
+        <form action="{action}" method="post">
+            <input type="hidden" name="formToken" value="{formToken}" />
+            <button type="submit" name="operation" value="full" class="btn btn-primary">Zaktualizuj cały indeks</button>
+            <f:if condition="{queue.pending}">
+                <button type="submit" name="operation" value="pending" class="btn btn-default">Ponów oczekujące aktualizacje</button>
+            </f:if>
+        </form>
+    </f:if>
+</f:section>
+

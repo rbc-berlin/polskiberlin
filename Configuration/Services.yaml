@@ -1,0 +1,107 @@
+# polski.berlin - TYPO3 Extension
+#
+# Author: Dipl.-Inform. Michał Murawicki
+# Rights holder: Roter Ballonchen-Club e.V.
+#
+# SPDX-License-Identifier: GPL-2.0-or-later
+#
+# Oprogramowanie powstało w ramach projektu
+# "polski.berlin - Informacyjny portal polonijny
+# dla Polaków w Berlinie (2026)".
+#
+# Utwór powstał w ramach zlecania przez Kancelarię
+# Senatu realizacji zadań w zakresie opieki nad
+# Polonią i Polakami za granicą w 2026 roku.
+#
+# Projekt współfinansowany ze środków Kancelarii
+# Senatu RP za pośrednictwem Fundacji Wolność
+# i Demokracja, w ramach konkursu
+# "Senat - Polonia 2026".
+
+services:
+  _defaults:
+    autowire: true
+    autoconfigure: true
+    public: false
+
+  Rbc\Polskiberlin\:
+    resource: '../Classes/*'
+    exclude: ['../Classes/Backend/TaxonomyTreeProvider.php', '../Classes/Domain/Model/*', '../Classes/Domain/Location/*', '../Classes/Search/SearchDocument.php', '../Classes/Seo/SeoState.php', '../Classes/Seo/*Sitemap.php']
+
+  Rbc\Polskiberlin\Seo\SeoPolicy:
+    public: true
+
+  Rbc\Polskiberlin\Seo\SeoMiddleware:
+    public: true
+
+  Rbc\Polskiberlin\Domain\Repository\CatalogSelection:
+    public: true
+
+  Rbc\Polskiberlin\Backend\RecordGuard:
+    public: true
+
+  Rbc\Polskiberlin\Backend\FrontendAccountBlock:
+    public: true
+
+  Rbc\Polskiberlin\Account\SessionMiddleware:
+    public: true
+
+  Rbc\Polskiberlin\Frontend\AccountFragments:
+    public: true
+
+  Rbc\Polskiberlin\ViewHelpers\PublicImageViewHelper:
+    public: true
+
+  Rbc\Polskiberlin\Backend\InvalidatePublicPages:
+    public: true
+
+  Rbc\Polskiberlin\Backend\SearchIndexUpdates:
+    public: true
+
+  Rbc\Polskiberlin\Search\SearchCandidates:
+    public: true
+
+  Rbc\Polskiberlin\Backend\PortalScope:
+    public: true
+
+  Rbc\Polskiberlin\Backend\CatalogGuard:
+    public: true
+
+  Rbc\Polskiberlin\Backend\EventDatetimeElement:
+    public: true
+    shared: false
+    calls:
+      - [injectNodeFactory, ['@TYPO3\CMS\Backend\Form\NodeFactory']]
+
+  Rbc\Polskiberlin\Frontend\RecordTitleProvider:
+    public: true
+
+  Rbc\Polskiberlin\Frontend\PortalPageProcessor:
+    public: true
+
+  Rbc\Polskiberlin\Controller\CatalogController:
+    public: true
+
+  Rbc\Polskiberlin\Backend\CatalogSlugRedirects:
+    public: true
+
+  Rbc\Polskiberlin\Frontend\CatalogQueryMiddleware:
+    public: true
+
+
+  Rbc\Polskiberlin\Backend\PlacePointElement:
+    public: true
+    shared: false
+    calls:
+      - [injectNodeFactory, ['@TYPO3\CMS\Backend\Form\NodeFactory']]
+
+
+  Rbc\Polskiberlin\Backend\EditorialPages:
+    public: true
+
+  Rbc\Polskiberlin\Command\ConfigureEditorsCommand:
+    tags:
+      - name: console.command
+        command: 'polskiberlin:editors:configure'
+        description: 'Przygotowuje użytkowników, grupy i uprawnienia polski.berlin.'
+        schedulable: false

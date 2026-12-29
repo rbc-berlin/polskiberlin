@@ -1,0 +1,31 @@
+# polski.berlin - TYPO3 Extension
+#
+# Author: Dipl.-Inform. Michał Murawicki
+# Rights holder: Roter Ballonchen-Club e.V.
+#
+# SPDX-License-Identifier: GPL-2.0-or-later
+#
+# Oprogramowanie powstało w ramach projektu
+# "polski.berlin - Informacyjny portal polonijny
+# dla Polaków w Berlinie (2026)".
+#
+# Utwór powstał w ramach zlecania przez Kancelarię
+# Senatu realizacji zadań w zakresie opieki nad
+# Polonią i Polakami za granicą w 2026 roku.
+#
+# Projekt współfinansowany ze środków Kancelarii
+# Senatu RP za pośrednictwem Fundacji Wolność
+# i Demokracja, w ramach konkursu
+# "Senat - Polonia 2026".
+
+# Oznaczenie obejmuje autorskie zmiany polski.berlin; pozostałości szkieletu Sitepackage Builder zachowują MIT (LICENSES/Sitepackage-Builder-MIT.txt).
+
+@import './PageTsConfig/BackendLayouts/'
+
+RTE {
+    default {
+        preset = polskiberlin
+    }
+}
+
+@import 'EXT:polskiberlin/Configuration/Sets/SitePackage/PageTsConfig/EditorPermissions.tsconfig'

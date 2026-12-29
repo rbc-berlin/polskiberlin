@@ -1,0 +1,111 @@
+# polski.berlin - TYPO3 Extension
+#
+# Author: Dipl.-Inform. Michał Murawicki
+# Rights holder: Roter Ballonchen-Club e.V.
+#
+# SPDX-License-Identifier: GPL-2.0-or-later
+#
+# Oprogramowanie powstało w ramach projektu
+# "polski.berlin - Informacyjny portal polonijny
+# dla Polaków w Berlinie (2026)".
+#
+# Utwór powstał w ramach zlecania przez Kancelarię
+# Senatu realizacji zadań w zakresie opieki nad
+# Polonią i Polakami za granicą w 2026 roku.
+#
+# Projekt współfinansowany ze środków Kancelarii
+# Senatu RP za pośrednictwem Fundacji Wolność
+# i Demokracja, w ramach konkursu
+# "Senat - Polonia 2026".
+
+settings:
+  polskiberlin.search.storagePid:
+    label: 'PID magazynu indeksu wyszukiwania polski.berlin'
+    type: int
+    default: 0
+
+  polskiberlin.catalog.eventPid:
+    label: 'PID folderu Wydarzenia polski.berlin'
+    type: int
+    default: 0
+
+  polskiberlin.taxonomy.storagePid:
+    label: 'PID folderu taksonomii polski.berlin'
+    type: int
+    default: 0
+
+  polskiberlin.catalog.organizationPid:
+    label: 'PID folderu Organizacje polski.berlin'
+    type: int
+    default: 0
+
+  polskiberlin.catalog.placePid:
+    label: 'PID folderu Miejsca polski.berlin'
+    type: int
+    default: 0
+
+  polskiberlin.map.style:
+    label: 'Adres stylu mapy katalogowej'
+    type: string
+    default: 'https://tiles.openfreemap.org/styles/liberty'
+
+  polskiberlin.catalog.submissionPid:
+    label: 'PID folderu zgłoszeń polski.berlin'
+    type: int
+    default: 0
+
+  polskiberlin.submissions.storage:
+    label: 'UID prywatnego lokalnego magazynu FAL poza katalogiem WWW'
+    type: int
+    default: 0
+
+  polskiberlin.submissions.approvedStorage:
+    label: 'UID publicznego lokalnego magazynu FAL dla zaakceptowanych zdjęć'
+    type: int
+    default: 0
+
+  polskiberlin.submissions.approvedFolder:
+    label: 'Publiczny katalog zaakceptowanych zdjęć w gałęzi /polskiberlin-approved/'
+    type: string
+    default: ''
+
+  polskiberlin.account.usersPid:
+    label: 'Magazyn kont polski.berlin'
+    type: int
+    default: 0
+
+  polskiberlin.account.interactionsPid:
+    label: 'Magazyn prywatnych interakcji'
+    type: int
+    default: 0
+
+  polskiberlin.account.defaultGroupUid:
+    label: 'UID domyślnej grupy użytkowników FE polski.berlin'
+    type: int
+    default: 0
+
+  polskiberlin.footer.legal:
+    label: 'Stopka: Informacje prawne'
+    type: page
+    default: 0
+
+  polskiberlin.footer.funding:
+    label: 'Stopka: Dofinansowanie'
+    type: page
+    default: 0
+
+  polskiberlin.footer.about:
+    label: 'Stopka: O portalu'
+    type: page
+    default: 0
+
+  polskiberlin.footer.contact:
+    label: 'Stopka: Kontakt'
+    type: page
+    default: 0
+
+  polskiberlin.footer.privacy:
+    label: 'Stopka: Polityka prywatności'
+    type: page
+    default: 0
+

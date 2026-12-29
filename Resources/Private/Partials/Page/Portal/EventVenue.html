@@ -1,0 +1,43 @@
+<f:comment>
+polski.berlin - TYPO3 Extension
+
+Author: Dipl.-Inform. Michał Murawicki
+Rights holder: Roter Ballonchen-Club e.V.
+
+SPDX-License-Identifier: GPL-2.0-or-later
+
+Oprogramowanie powstało w ramach projektu
+"polski.berlin - Informacyjny portal polonijny
+dla Polaków w Berlinie (2026)".
+
+Utwór powstał w ramach zlecania przez Kancelarię
+Senatu realizacji zadań w zakresie opieki nad
+Polonią i Polakami za granicą w 2026 roku.
+
+Projekt współfinansowany ze środków Kancelarii
+Senatu RP za pośrednictwem Fundacji Wolność
+i Demokracja, w ramach konkursu
+"Senat - Polonia 2026".
+</f:comment><div class="pb-form-row">
+    <label>Nazwa obiektu (opcjonalnie)<input name="{prefix}[location_name]" value="{venue.location_name}" maxlength="255"></label>
+    <label>Dzielnica Berlina<select name="{prefix}[district]">
+        <option value="">Nie przypisano</option>
+        <f:for each="{districts}" key="code" as="district">
+            <option value="{code}" {f:if(condition: '{venue.district} == {code}', then: 'selected')}>{district}</option>
+        </f:for>
+    </select></label>
+</div>
+<div class="pb-form-row">
+    <label>Ulica<input name="{prefix}[street]" value="{venue.street}" maxlength="255"></label>
+    <label>Numer budynku<input name="{prefix}[house_number]" value="{venue.house_number}" maxlength="32"></label>
+</div>
+<div class="pb-form-row">
+    <label>Kod pocztowy<input name="{prefix}[postal_code]" value="{venue.postal_code}" maxlength="32"></label>
+    <label>Miasto<input name="{prefix}[city]" value="{venue.city}" placeholder="Berlin" maxlength="255"></label>
+    <label>Kraj (kod ISO)<input name="{prefix}[country_code]" value="{venue.country_code}" placeholder="DE" maxlength="2"></label>
+</div>
+<div class="pb-form-row">
+    <label>Szerokość geograficzna<input name="{prefix}[latitude]" value="{venue.latitude}" placeholder="52.5200" maxlength="12"></label>
+    <label>Długość geograficzna<input name="{prefix}[longitude]" value="{venue.longitude}" placeholder="13.4050" maxlength="12"></label>
+</div>
+<small>Domyślnie Berlin, Niemcy. Współrzędne są opcjonalne. Podaj obie wartości z kropką dziesiętną.</small>

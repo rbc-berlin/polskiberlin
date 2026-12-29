@@ -1,0 +1,79 @@
+# polski.berlin - TYPO3 Extension
+#
+# Author: Dipl.-Inform. Michał Murawicki
+# Rights holder: Roter Ballonchen-Club e.V.
+#
+# SPDX-License-Identifier: GPL-2.0-or-later
+#
+# Oprogramowanie powstało w ramach projektu
+# "polski.berlin - Informacyjny portal polonijny
+# dla Polaków w Berlinie (2026)".
+#
+# Utwór powstał w ramach zlecania przez Kancelarię
+# Senatu realizacji zadań w zakresie opieki nad
+# Polonią i Polakami za granicą w 2026 roku.
+#
+# Projekt współfinansowany ze środków Kancelarii
+# Senatu RP za pośrednictwem Fundacji Wolność
+# i Demokracja, w ramach konkursu
+# "Senat - Polonia 2026".
+
+routeEnhancers:
+  Sitemap:
+    type: Simple
+    routePath: 'sitemap-type/{sitemap}'
+    aspects:
+      sitemap:
+        type: StaticValueMapper
+        map:
+          pages: pages
+          event: event
+          organization: organization
+          place: place
+    _arguments:
+      sitemap: 'tx_seo/sitemap'
+  PolskiberlinEventDetail:
+    type: Extbase
+    limitToPages: [0] # Zastąp UID strony szczegółów w konfiguracji witryny.
+    extension: Polskiberlin
+    plugin: EventDetail
+    defaultController: 'Catalog::showEvent'
+    routes:
+      - routePath: '/{slug}'
+        _controller: 'Catalog::showEvent'
+        _arguments: { slug: record }
+    aspects:
+      slug:
+        type: PersistedAliasMapper
+        tableName: tx_polskiberlin_domain_model_event
+        routeFieldName: slug
+  PolskiberlinOrganizationDetail:
+    type: Extbase
+    limitToPages: [0] # Zastąp UID strony szczegółów w konfiguracji witryny.
+    extension: Polskiberlin
+    plugin: OrganizationDetail
+    defaultController: 'Catalog::showOrganization'
+    routes:
+      - routePath: '/{slug}'
+        _controller: 'Catalog::showOrganization'
+        _arguments: { slug: record }
+    aspects:
+      slug:
+        type: PersistedAliasMapper
+        tableName: tx_polskiberlin_domain_model_organization
+        routeFieldName: slug
+  PolskiberlinPlaceDetail:
+    type: Extbase
+    limitToPages: [0] # Zastąp UID strony szczegółów w konfiguracji witryny.
+    extension: Polskiberlin
+    plugin: PlaceDetail
+    defaultController: 'Catalog::showPlace'
+    routes:
+      - routePath: '/{slug}'
+        _controller: 'Catalog::showPlace'
+        _arguments: { slug: record }
+    aspects:
+      slug:
+        type: PersistedAliasMapper
+        tableName: tx_polskiberlin_domain_model_place
+        routeFieldName: slug

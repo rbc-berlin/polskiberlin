@@ -1,0 +1,69 @@
+<f:comment>
+polski.berlin - TYPO3 Extension
+
+Author: Dipl.-Inform. Michał Murawicki
+Rights holder: Roter Ballonchen-Club e.V.
+
+SPDX-License-Identifier: GPL-2.0-or-later
+
+Oprogramowanie powstało w ramach projektu
+"polski.berlin - Informacyjny portal polonijny
+dla Polaków w Berlinie (2026)".
+
+Utwór powstał w ramach zlecania przez Kancelarię
+Senatu realizacji zadań w zakresie opieki nad
+Polonią i Polakami za granicą w 2026 roku.
+
+Projekt współfinansowany ze środków Kancelarii
+Senatu RP za pośrednictwem Fundacji Wolność
+i Demokracja, w ramach konkursu
+"Senat - Polonia 2026".
+</f:comment><footer class="pb-footer">
+    <div class="pb-shell pb-footer-inner">
+        <f:link.page pageUid="{portal.root}" class="pb-logo">
+            <img src="{f:uri.resource(path:'Images/Responsive/logo-230.webp',extensionName:'Polskiberlin')}"
+                srcset="{f:uri.resource(path:'Images/Responsive/logo-230.webp',extensionName:'Polskiberlin')} 230w, {f:uri.resource(path:'Images/polski-berlin.webp',extensionName:'Polskiberlin')} 690w"
+                sizes="(min-width: 40rem) 11rem, 10rem" width="690" height="200" alt="polski.berlin - strona główna" loading="lazy" decoding="async" />
+        </f:link.page>
+        <div class="pb-footer-partners{f:if(condition: portal.footerAssets.symbols, else: ' pb-footer-partners--no-symbols')}">
+            <a href="https://rbc.berlin" target="_blank" rel="nofollow noopener noreferrer">
+                <f:if condition="{portal.footerAssets.rbc}">
+                    <f:then>
+                        <img src="{f:uri.resource(path:'Images/Responsive/rbc-120.webp',extensionName:'Polskiberlin')}"
+                            srcset="{f:uri.resource(path:'Images/Responsive/rbc-120.webp',extensionName:'Polskiberlin')} 120w, {f:uri.resource(path:'Images/Responsive/rbc-250.webp',extensionName:'Polskiberlin')} 250w"
+                            sizes="7.5rem" width="250" height="138" alt="Roter Ballonchen-Club e.V. (RBC)" class="pb-footer-rbc" loading="lazy" decoding="async" />
+                    </f:then>
+                    <f:else>Roter Ballonchen-Club e.V. (RBC)</f:else>
+                </f:if>
+            </a>
+            <div class="pb-footer-funding">
+                <f:if condition="{portal.footerAssets.senate}">
+                    <f:then><p>Zadanie współfinansowane ze środków Kancelarii Senatu</p></f:then>
+                    <f:else><p>Projekt współfinansowany ze środków Kancelarii Senatu RP za pośrednictwem Fundacji Wolność i Demokracja, w ramach konkursu Senat - Polonia 2026.</p></f:else>
+                </f:if>
+                <a href="https://polski.berlin/dofinansowanie" target="_self" aria-label="Dofinansowanie - Senat Polonia 2026">
+                    <f:if condition="{portal.footerAssets.senate}">
+                        <f:then>
+                            <img src="{f:uri.resource(path:'Images/Responsive/senat-112.webp',extensionName:'Polskiberlin')}"
+                                srcset="{f:uri.resource(path:'Images/Responsive/senat-112.webp',extensionName:'Polskiberlin')} 112w, {f:uri.resource(path:'Images/Responsive/senat-200.webp',extensionName:'Polskiberlin')} 200w"
+                                sizes="7rem" width="200" height="178" alt="Logo Senat Polonia 2026" class="pb-footer-senate" loading="lazy" decoding="async" />
+                        </f:then>
+                        <f:else>Senat - Polonia 2026</f:else>
+                    </f:if>
+                </a>
+            </div>
+            <f:if condition="{portal.footerAssets.symbols}">
+                <img src="{f:uri.resource(path:'Images/Responsive/symbole-152.webp',extensionName:'Polskiberlin')}"
+                    srcset="{f:uri.resource(path:'Images/Responsive/symbole-152.webp',extensionName:'Polskiberlin')} 152w, {f:uri.resource(path:'Images/Responsive/symbole-300.webp',extensionName:'Polskiberlin')} 300w"
+                    sizes="9.5rem" width="300" height="99" alt="Flaga i godło Polski" class="pb-footer-symbols" loading="lazy" decoding="async" />
+            </f:if>
+        </div>
+        <f:if condition="{portal.footerLinks}">
+            <nav aria-label="Informacje o portalu">
+                <f:for each="{portal.footerLinks}" as="link">
+                    <f:link.page pageUid="{link.uid}">{link.label}</f:link.page>
+                </f:for>
+            </nav>
+        </f:if>
+    </div>
+</footer>

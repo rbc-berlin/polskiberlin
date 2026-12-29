@@ -1,0 +1,35 @@
+<f:comment>
+polski.berlin - TYPO3 Extension
+
+Author: Dipl.-Inform. Michał Murawicki
+Rights holder: Roter Ballonchen-Club e.V.
+
+SPDX-License-Identifier: GPL-2.0-or-later
+
+Oprogramowanie powstało w ramach projektu
+"polski.berlin - Informacyjny portal polonijny
+dla Polaków w Berlinie (2026)".
+
+Utwór powstał w ramach zlecania przez Kancelarię
+Senatu realizacji zadań w zakresie opieki nad
+Polonią i Polakami za granicą w 2026 roku.
+
+Projekt współfinansowany ze środków Kancelarii
+Senatu RP za pośrednictwem Fundacji Wolność
+i Demokracja, w ramach konkursu
+"Senat - Polonia 2026".
+</f:comment><div class="pb-interaction-group">
+<f:if condition="{i.logged}">
+    <f:then>
+        <form action="{i.url}" method="post" data-pb-interaction class="pb-interaction">
+            <input type="hidden" name="pb_action" value="interaction"><input type="hidden" name="token" value="{i.token}">
+            <input type="hidden" name="kind" value="{i.kind}"><input type="hidden" name="target" value="{i.id}">
+            <input type="hidden" name="flag" value="{flag}"><input type="hidden" name="on" value="{f:if(condition:active,then:'0',else:'1')}">
+            <button id="pb-{flag}" aria-pressed="{f:if(condition:active,then:'true',else:'false')}" class="pb-button pb-button-outline">{label}</button>
+            <span role="status"></span>
+        </form>
+    </f:then>
+    <f:else><a class="pb-button pb-button-outline pb-interaction" href="{i.login}#zamiar={i.kind}:{i.id}:{flag}">{label}</a></f:else>
+</f:if>
+    <span class="pb-interaction-count" data-pb-count="{flag}" aria-live="polite">{count}</span>
+</div>

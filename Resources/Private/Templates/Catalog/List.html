@@ -1,0 +1,63 @@
+<f:comment>
+polski.berlin - TYPO3 Extension
+
+Author: Dipl.-Inform. Michał Murawicki
+Rights holder: Roter Ballonchen-Club e.V.
+
+SPDX-License-Identifier: GPL-2.0-or-later
+
+Oprogramowanie powstało w ramach projektu
+"polski.berlin - Informacyjny portal polonijny
+dla Polaków w Berlinie (2026)".
+
+Utwór powstał w ramach zlecania przez Kancelarię
+Senatu realizacji zadań w zakresie opieki nad
+Polonią i Polakami za granicą w 2026 roku.
+
+Projekt współfinansowany ze środków Kancelarii
+Senatu RP za pośrednictwem Fundacji Wolność
+i Demokracja, w ramach konkursu
+"Senat - Polonia 2026".
+</f:comment><nav class="pb-crumb" aria-label="Ścieżka nawigacji"><f:link.page pageUid="{root}">Strona główna</f:link.page> <span aria-hidden="true">/</span> <span aria-current="page">{section.title}</span></nav>
+<h1 class="pb-serif">{section.title}</h1>
+<p class="pb-intro">{section.description}</p>
+<form action="{url}" method="get" class="pb-catalog-form" aria-label="Filtry katalogu">
+    <div class="pb-search">
+        <label for="pb-catalog-q" class="visually-hidden">Szukaj w katalogu</label>
+        <f:render partial="Portal/Icon" arguments="{icon: 'search'}" />
+        <input id="pb-catalog-q" name="q" type="search" maxlength="100" placeholder="Szukaj w katalogu…" value="{filters.q}" />
+        <button type="submit" class="pb-button">Szukaj</button>
+    </div>
+    <div class="pb-filters">
+        <f:for each="{selectors}" as="selector" key="key">
+            <label>{selector.label}
+                <select name="{key}">
+                    <f:for each="{selector.options}" as="option">
+                        <f:if condition="{option.selected}"><f:then>
+                            <option value="{option.value}" selected>{option.title}</option>
+                        </f:then><f:else>
+                            <option value="{option.value}">{option.title}</option>
+                        </f:else></f:if>
+                    </f:for>
+                </select>
+            </label>
+        </f:for>
+        <button class="pb-button pb-button-outline" type="submit">Filtruj</button>
+        <a href="{url}" class="pb-text-link">Wyczyść</a>
+    </div>
+</form>
+<nav class="pb-explore-links" aria-label="Inne widoki wyników"><a href="{mapUrl}">Pokaż na mapie</a> · <a href="{searchUrl}">Wyszukiwanie zaawansowane</a>
+    <f:if condition="{calendarUrl}"> · <a href="{calendarUrl}">Otwórz kalendarz</a></f:if>
+</nav>
+<p class="pb-results">Liczba wyników: <strong>{total}</strong></p>
+<f:if condition="{cards}">
+    <f:then>
+        <div class="pb-catalog-list">
+            <f:for each="{cards}" as="card">
+                <f:render partial="Portal/Card" arguments="{card: card, withImages: 1, row: 1}" />
+            </f:for>
+        </div>
+        <f:render partial="Portal/Pagination" arguments="{page: page}" />
+    </f:then>
+    <f:else><p class="pb-empty">Brak wpisów spełniających wybrane kryteria.</p></f:else>
+</f:if>

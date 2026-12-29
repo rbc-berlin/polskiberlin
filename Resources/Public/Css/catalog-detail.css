@@ -1,0 +1,37 @@
+/**
+ * polski.berlin - TYPO3 Extension
+ *
+ * Author: Dipl.-Inform. Michał Murawicki
+ * Rights holder: Roter Ballonchen-Club e.V.
+ *
+ * SPDX-License-Identifier: GPL-2.0-or-later
+ *
+ * Oprogramowanie powstało w ramach projektu
+ * "polski.berlin - Informacyjny portal polonijny
+ * dla Polaków w Berlinie (2026)".
+ *
+ * Utwór powstał w ramach zlecania przez Kancelarię
+ * Senatu realizacji zadań w zakresie opieki nad
+ * Polonią i Polakami za granicą w 2026 roku.
+ *
+ * Projekt współfinansowany ze środków Kancelarii
+ * Senatu RP za pośrednictwem Fundacji Wolność
+ * i Demokracja, w ramach konkursu
+ * "Senat - Polonia 2026".
+ */
+.pb-detail-aside { min-width: 0; }
+.pb-terms > :last-child { margin-bottom: 0; }
+@media screen {
+    .pb-terms { max-height: clamp(16rem, 46vh, 26rem); overflow-y: auto; scrollbar-color: var(--pb-muted) var(--pb-blush); }
+    .pb-terms[tabindex] { padding-right: .4rem; }
+}
+.pb-profiles { display: flex; flex-wrap: wrap; gap: .55rem; margin: .75rem 0 0; padding: 0; list-style: none; }
+.pb-profiles a { display: grid; place-items: center; width: 2.8rem; height: 2.8rem; color: var(--pb-ink); background: white; border: 1px solid var(--pb-line); border-radius: 50%; }
+.pb-profile-label { font-size: .65rem; font-weight: 650; }
+.pb-profiles a:is(:hover, :focus-visible) { background: var(--pb-blush); border-color: var(--pb-red); }
+.pb-mini-map { position: relative; }
+.pb-mini-surface { width: 100%; height: clamp(13rem, 28vw, 17rem); border-radius: var(--pb-radius); overflow: hidden; background: var(--pb-blush); }
+.pb-mini-map [role="status"] { color: var(--pb-muted); font-size: .9rem; margin: .35rem 0 0; }
+.pb-mini-map [role="status"]:empty { display: none; }
+.pb-mini-map .maplibregl-ctrl-attrib a { color: #242424; }
+.pb-mini-map .maplibregl-canvas:focus-visible { outline-offset: -3px; }

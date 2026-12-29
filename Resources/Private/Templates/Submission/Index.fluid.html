@@ -1,0 +1,91 @@
+<f:comment>
+polski.berlin - TYPO3 Extension
+
+Author: Dipl.-Inform. Michał Murawicki
+Rights holder: Roter Ballonchen-Club e.V.
+
+SPDX-License-Identifier: GPL-2.0-or-later
+
+Oprogramowanie powstało w ramach projektu
+"polski.berlin - Informacyjny portal polonijny
+dla Polaków w Berlinie (2026)".
+
+Utwór powstał w ramach zlecania przez Kancelarię
+Senatu realizacji zadań w zakresie opieki nad
+Polonią i Polakami za granicą w 2026 roku.
+
+Projekt współfinansowany ze środków Kancelarii
+Senatu RP za pośrednictwem Fundacji Wolność
+i Demokracja, w ramach konkursu
+"Senat - Polonia 2026".
+</f:comment><f:layout name="Module" />
+<f:section name="Content">
+<h1>Zgłoszenia polski.berlin</h1>
+<f:if condition="{notice}"><p class="alert alert-success" role="status">{notice}</p></f:if>
+<f:if condition="{error}"><p class="alert alert-danger" role="alert">{error}</p><a href="{back}">Wróć do zgłoszenia</a></f:if>
+<p><a href="{base}">Wszystkie zgłoszenia</a></p>
+<div class="d-flex flex-wrap gap-3 mb-4"><f:for each="{counts}" as="count" key="code"><div class="card p-3"><strong>{count}</strong> {states.{code}}</div></f:for></div>
+<f:if condition="{row}"><f:then>
+<h2>Zgłoszenie #{row.uid}</h2><p>{types.{row.submission_type}} · {actions.{row.action}} · {states.{row.status}} · <f:format.date format="d.m.Y H:i" timezone="Europe/Berlin">{row.crdate}</f:format.date></p>
+<f:if condition="{row.reviewed_at}"><p>Rozpatrzono <f:format.date format="d.m.Y H:i" timezone="Europe/Berlin">{row.reviewed_at}</f:format.date></p></f:if>
+<p>Źródło zgłoszenia <strong>{source}</strong></p>
+<f:if condition="{submitter}">
+    <dl><dt>Powiązane konto FE</dt><dd>{submitter.displayName} · {submitter.email} · UID {submitter.uid}</dd></dl>
+    <ul class="list-inline">
+        <li class="list-inline-item"><a href="{submitter.filterUrl}">Zgłoszenia tego konta</a></li>
+        <f:if condition="{submitter.recordUrl}"><li class="list-inline-item"><a href="{submitter.recordUrl}">Otwórz rekord konta w TYPO3</a></li></f:if>
+    </ul>
+</f:if>
+<dl><f:for each="{data}" as="value" key="label"><dt>{label}</dt><dd style="white-space:pre-wrap">{value}</dd></f:for></dl>
+<f:if condition="{row.contact_email}"><h3>Prywatny kontakt zgłaszającego</h3><p>{row.contact_name} {row.contact_email}</p></f:if>
+<f:if condition="{photoUrl}"><p><a href="{photoUrl}" target="_blank" rel="noopener">Otwórz prywatne zdjęcie</a></p></f:if>
+<f:if condition="{matches}"><h3>Możliwe powiązania w katalogu</h3><ul><f:for each="{matches}" as="item"><li><a href="{item.url}">{item.name} (#{item.uid})</a></li></f:for></ul></f:if>
+<f:if condition="{edit}"><p><a class="btn btn-default" href="{edit}">Edytuj powiązany rekord w TYPO3</a></p></f:if>
+<f:if condition="{public}"><p><a href="{public}">Otwórz opublikowany wpis</a></p></f:if>
+<f:if condition="{pendingPhoto}">
+    <p>Decyzja jest zapisana. Publikacja zatwierdzonego zdjęcia oczekuje na dokończenie.</p>
+    <form method="post" action="{post}">
+        <input type="hidden" name="submission" value="{row.uid}">
+        <input type="hidden" name="formToken" value="{token}">
+        <button class="btn btn-primary" name="operation" value="publish-photo">Dokończ publikację zdjęcia</button>
+    </form>
+</f:if>
+<f:if condition="{row.status} == 'new' || {row.status} == 'in_review'"><f:then>
+<form method="post" action="{post}"><input type="hidden" name="submission" value="{row.uid}"><input type="hidden" name="formToken" value="{token}">
+<label for="pb-note">Prywatna notatka redakcyjna</label><textarea id="pb-note" class="form-control mb-3" name="note" maxlength="6000">{row.review_note}</textarea>
+<f:if condition="{photoUrl}"><label><input type="checkbox" name="photo" value="1"> Zatwierdzam użycie zdjęcia jako zdjęcia głównego przy akceptacji wpisu.</label></f:if>
+<div class="d-flex flex-wrap gap-2"><button class="btn btn-default" name="operation" value="note">Zapisz notatkę</button>
+<f:if condition="{row.status} == 'new'"><f:then><button class="btn btn-primary" name="operation" value="review">Rozpocznij rozpatrywanie</button></f:then><f:else>
+<f:if condition="{row.action} == 'create' && !{row.draft_uid}"><f:then><button class="btn btn-primary" name="operation" value="draft">Przygotuj ukryty szkic</button></f:then><f:else><button class="btn btn-success" name="operation" value="accept">Zatwierdź korektę lub potwierdź publikację</button></f:else></f:if>
+</f:else></f:if><button class="btn btn-danger" name="operation" value="reject">Odrzuć zgłoszenie</button></div></form>
+</f:then><f:else><p>{row.review_note}</p></f:else></f:if>
+</f:then><f:else>
+<f:if condition="{admin}">
+
+    <section class="card p-3 mb-4" aria-labelledby="submissions-settings">
+        <h2 class="h4" id="submissions-settings">Ustawienia zgłoszeń</h2>
+        <form method="post" action="{post}">
+            <input type="hidden" name="formToken" value="{token}">
+            <div class="form-check mb-3">
+                <input class="form-check-input" type="checkbox" id="pb-require-login" name="requireLogin" value="1" {f:if(condition:requireLogin,then:'checked')}>
+                <label class="form-check-label" for="pb-require-login">Wymagaj zalogowania do przesyłania zgłoszeń</label>
+            </div>
+            <button type="submit" class="btn btn-primary" name="operation" value="save-settings">Zapisz ustawienia</button>
+        </form>
+    </section>
+</f:if>
+<form method="get" action="{base}" class="d-flex flex-wrap align-items-end gap-2 mb-3"><input type="hidden" name="token" value="{routeToken}">
+<label>Status<select class="form-select" name="status"><option value="">Wszystkie</option><f:for each="{states}" as="label" key="code"><option value="{code}" {f:if(condition: '{filter.status} == {code}', then: 'selected')}>{label}</option></f:for></select></label>
+<label>Rodzaj wpisu<select class="form-select" name="submission_type"><option value="">Wszystkie</option><f:for each="{types}" as="label" key="code"><option value="{code}" {f:if(condition: '{filter.submission_type} == {code}', then: 'selected')}>{label}</option></f:for></select></label>
+<label>Rodzaj zgłoszenia<select class="form-select" name="action"><option value="">Wszystkie</option><f:for each="{actions}" as="label" key="code"><option value="{code}" {f:if(condition: '{filter.action} == {code}', then: 'selected')}>{label}</option></f:for></select></label>
+<label>Źródło<select class="form-select" name="source"><option value="">Wszystkie</option><f:for each="{sources}" as="label" key="code"><option value="{code}" {f:if(condition: '{filter.source} == {code}', then: 'selected')}>{label}</option></f:for></select></label>
+<label>Numer lub nazwa zgłoszenia<input class="form-control" type="search" name="q" value="{filter.q}" maxlength="100"></label>
+<label>UID konta FE<input class="form-control" type="number" name="submitter" value="{filter.submitter}" min="1"></label>
+<label>Od<input class="form-control" type="date" name="from" value="{filter.from}"></label><label>Do<input class="form-control" type="date" name="to" value="{filter.to}"></label><button class="btn btn-default">Filtruj</button></form>
+<table class="table"><thead><tr><th>Numer</th><th>Data</th><th>Wpis</th><th>Zgłoszenie</th><th>Źródło</th><th>Status</th></tr></thead><tbody>
+<f:for each="{rows}" as="entry"><tr><td><a href="{entry.url}">#{entry.uid}</a></td><td><f:format.date format="d.m.Y H:i" timezone="Europe/Berlin">{entry.crdate}</f:format.date></td><td>{types.{entry.submission_type}}</td><td>{actions.{entry.action}}</td><td>{entry.source}</td><td>{states.{entry.status}} <f:if condition="{entry.overdue}"><strong class="text-danger">Ponad 90 dni</strong></f:if></td></tr></f:for>
+</tbody></table><f:if condition="!{rows}"><p>Brak zgłoszeń dla wybranych filtrów.</p></f:if>
+<f:if condition="{prev}"><a href="{prev}">Poprzednie</a></f:if> <f:if condition="{next}"><a href="{next}">Następne</a></f:if>
+<f:if condition="{admin}"><form method="post" action="{post}" class="mt-4"><input type="hidden" name="formToken" value="{token}"><button class="btn btn-default" name="operation" value="retention">Uruchom retencję zamkniętych zgłoszeń</button></form></f:if>
+</f:else></f:if>
+</f:section>

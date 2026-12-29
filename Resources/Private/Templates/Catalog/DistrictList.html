@@ -1,0 +1,37 @@
+<f:comment>
+polski.berlin - TYPO3 Extension
+
+Author: Dipl.-Inform. Michał Murawicki
+Rights holder: Roter Ballonchen-Club e.V.
+
+SPDX-License-Identifier: GPL-2.0-or-later
+
+Oprogramowanie powstało w ramach projektu
+"polski.berlin - Informacyjny portal polonijny
+dla Polaków w Berlinie (2026)".
+
+Utwór powstał w ramach zlecania przez Kancelarię
+Senatu realizacji zadań w zakresie opieki nad
+Polonią i Polakami za granicą w 2026 roku.
+
+Projekt współfinansowany ze środków Kancelarii
+Senatu RP za pośrednictwem Fundacji Wolność
+i Demokracja, w ramach konkursu
+"Senat - Polonia 2026".
+</f:comment><section class="pb-widget">
+    <div class="pb-section-header">
+        <h2>{heading}</h2>
+        <f:if condition="{allUrl}"><a class="pb-text-link" href="{allUrl}">Zobacz wszystkie <span aria-hidden="true">→</span></a></f:if>
+    </div>
+    <f:if condition="{cards}">
+        <f:then>
+            <div class="pb-card-grid">
+                <f:for each="{cards}" as="card">
+                    <f:render partial="Portal/Card" arguments="{card: card, withImages: withImages}" />
+                </f:for>
+            </div>
+            <f:render partial="Portal/Pagination" arguments="{page: page}" />
+        </f:then>
+        <f:else><p class="pb-empty">Obecnie brak wpisów w tej sekcji.</p></f:else>
+    </f:if>
+</section>

@@ -1,0 +1,97 @@
+<f:comment>
+polski.berlin - TYPO3 Extension
+
+Author: Dipl.-Inform. Michał Murawicki
+Rights holder: Roter Ballonchen-Club e.V.
+
+SPDX-License-Identifier: GPL-2.0-or-later
+
+Oprogramowanie powstało w ramach projektu
+"polski.berlin - Informacyjny portal polonijny
+dla Polaków w Berlinie (2026)".
+
+Utwór powstał w ramach zlecania przez Kancelarię
+Senatu realizacji zadań w zakresie opieki nad
+Polonią i Polakami za granicą w 2026 roku.
+
+Projekt współfinansowany ze środków Kancelarii
+Senatu RP za pośrednictwem Fundacji Wolność
+i Demokracja, w ramach konkursu
+"Senat - Polonia 2026".
+</f:comment><f:asset.css identifier="pb-account" href="EXT:polskiberlin/Resources/Public/Css/account-ui.css" />
+<script type="module" src="{f:uri.resource(path:'JavaScript/account-ui.js',extensionName:'Polskiberlin')}?v=perf02c"></script>
+<div class="pb-account">
+<f:if condition="{portal.headline}">
+<f:then><h1>{portal.headline}</h1></f:then>
+<f:else><f:switch expression="{a.slug}">
+    <f:case value="/rejestracja"><h1>Załóż konto</h1></f:case>
+    <f:case value="/login"><h1>Zaloguj się</h1></f:case>
+    <f:defaultCase><h1>Mój polski Berlin</h1></f:defaultCase>
+</f:switch></f:else>
+</f:if>
+<f:if condition="{a.message}"><p class="pb-notice" role="status" data-pb-result="{a.result}">{a.message}</p></f:if>
+<f:if condition="{a.error}"><p class="pb-notice" role="alert">{a.error}</p></f:if>
+<f:switch expression="{a.slug}">
+    <f:case value="/rejestracja">
+        <div class="pb-account-box">
+        <form class="pb-account-form" action="{a.url}" method="post" >
+    <input type="hidden" name="token" value="{a.token}"><input type="hidden" name="pb_action" value="register">
+    <label>Adres e-mail<input type="email" name="email" autocomplete="email" required maxlength="254"></label>
+    <f:render partial="Portal/NewPassword" arguments="{a:a, label:'Hasło', name:'password', repeatLabel:'Powtórz hasło', repeat:'repeat', hint:'pb-register-password-hint'}" />
+        <label class="pb-account-check"><input type="checkbox" name="terms" value="1" required> <span>Akceptuję <f:link.page pageUid="{portal.links.terms}">regulamin</f:link.page>. Informacje o przetwarzaniu danych zawiera <f:link.page pageUid="{portal.links.privacy}">polityka prywatności</f:link.page>.</span></label>
+        <label class="pb-account-trap" aria-hidden="true">Fax<input name="company_fax" tabindex="-1" autocomplete="off"></label><button class="pb-button">Utwórz konto</button>
+</form>
+        <details><summary>Wyślij ponownie link aktywacyjny</summary><form class="pb-account-form" action="{a.url}" method="post" >
+    <input type="hidden" name="token" value="{a.token}"><input type="hidden" name="pb_action" value="resend">
+    <label>Adres e-mail<input type="email" name="email" autocomplete="email" required maxlength="254"></label><button class="pb-button">Wyślij link</button>
+</form></details>
+        <p>Masz już konto? <f:link.page pageUid="{portal.links.login}">Zaloguj się</f:link.page></p>
+        </div>
+    </f:case>
+    <f:case value="/login">
+        <p class="pb-notice" role="alert" data-invalid-link hidden>Link jest nieprawidłowy lub niekompletny. Otwórz cały link z wiadomości lub poproś o nowy.</p>
+        <noscript><p>Jeśli otwierasz link z wiadomości e-mail, włącz JavaScript, aby wyświetlić formularz potwierdzenia.</p></noscript>
+        <div class="pb-account-box" data-pb-confirm data-confirmed="{a.confirmed}" hidden>
+            <h2 data-pb-confirm-title>Potwierdź operację</h2>
+            <form class="pb-account-form" action="{a.url}" method="post" >
+    <input type="hidden" name="token" value="{a.token}"><input type="hidden" name="pb_action" value="confirm">
+    <input type="hidden" name="purpose" value=""><input type="hidden" name="proof" value="">
+            <div data-proof-fields="activate">
+                <label class="pb-account-check"><input type="checkbox" name="activate_new" value="1"> Chcę ustawić nowe hasło przy aktywacji</label>
+                <label data-activation-current>Hasło podane przy rejestracji<input type="password" name="current" autocomplete="current-password" required maxlength="512"></label>
+                <div data-activation-new hidden>
+                    <f:render partial="Portal/NewPassword" arguments="{a:a, label:'Nowe hasło', name:'activation_password', repeatLabel:'Powtórz nowe hasło', repeat:'activation_repeat', hint:'pb-activation-password-hint'}" />
+                </div>
+            </div>
+            <div data-proof-fields="reset">
+                <f:render partial="Portal/NewPassword" arguments="{a:a, label:'Nowe hasło', name:'password', repeatLabel:'Powtórz nowe hasło', repeat:'repeat', hint:'pb-reset-password-hint'}" />
+            </div>
+            <div data-proof-fields="delete"><p>Trwale utracisz konto, polubienia, deklaracje udziału i ulubione miejsca oraz organizacje.</p>
+            <label class="pb-account-check"><input type="checkbox" name="final_delete" value="1" required> Potwierdzam trwałe usunięcie konta.</label></div>
+            <button class="pb-button">Potwierdź</button>
+</form>
+        </div>
+        <div class="pb-account-box" data-pb-login>
+        <f:if condition="{a.logged}"><f:then>
+            <f:if condition="{a.submissionReturn}"><f:then><a class="pb-button" href="{a.submissionReturn}">Przejdź do zgłoszenia</a></f:then><f:else><f:link.page pageUid="{portal.links.account}">Przejdź do mojego konta</f:link.page></f:else></f:if>
+        </f:then><f:else>
+        <f:if condition="{a.submissionReturn}"><p>Po zalogowaniu wrócisz do formularza zgłoszenia.</p></f:if>
+        <form class="pb-account-form" method="post" action="{a.url}">
+            <input type="hidden" name="__RequestToken" value="{a.loginToken}"><input type="hidden" name="logintype" value="login"><input type="hidden" name="intent" value="{a.intent}">
+            <label>Adres e-mail<input type="email" name="user" autocomplete="username" required maxlength="254"></label><label>Hasło<input type="password" name="pass" autocomplete="current-password" required maxlength="512"></label>
+            <label class="pb-account-check"><input type="checkbox" name="permalogin" value="1"> Pozostań zalogowany przez 30 dni</label>
+            <button class="pb-button">Zaloguj się</button>
+        </form>
+        <details><summary>Nie pamiętam hasła</summary><form class="pb-account-form" action="{a.url}" method="post" >
+    <input type="hidden" name="token" value="{a.token}"><input type="hidden" name="pb_action" value="recover">
+    <label>Adres e-mail<input type="email" name="email" autocomplete="email" required maxlength="254"></label><button class="pb-button">Wyślij link do zmiany hasła</button>
+</form></details>
+        <p>Pierwsza wizyta? <f:link.page pageUid="{portal.links.register}">Załóż konto</f:link.page></p>
+        </f:else></f:if></div>
+    </f:case>
+    <f:defaultCase>
+        <f:if condition="{a.logged}"><f:then><f:if condition="!{a.resultOnly}"><f:render partial="Portal/AccountDashboard" arguments="{a:a,portal:portal}" /></f:if></f:then>
+        <f:else><p>Aby zobaczyć swoje zapisane wydarzenia, organizacje i miejsca, <f:link.page pageUid="{portal.links.login}">zaloguj się</f:link.page>.</p></f:else></f:if>
+    </f:defaultCase>
+</f:switch>
+</div>
